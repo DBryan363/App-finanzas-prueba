@@ -21,6 +21,7 @@ Versiones fijadas (plugin-react@4, vite@6, typescript@5) por conflicto de peer d
 - `src/pages/` (Resumen, Movimientos —admite `soloCategoria` para ver una categoría de todos los meses—, Ajustes, Conectar), `src/App.tsx`, `src/index.css`.
 - `public/plantilla.xlsx` — plantilla de importación (columnas Fecha, Categoría, Monto, Descripción opcional).
 - `android/…/pe/misfinanzas/app/` — `MainActivity`, `WidgetPlugin` (`FinanzasWidget`), `FinanzasWidget` (AppWidget 4x1). Layout en `res/layout/widget_finanzas.xml`.
+- `docs/` — `ARQUITECTURA.md` (detalle técnico) y `DISENO.md` (decisiones UX/UI; mockups en `docs/diseno/`). `pruebas/` — scripts Playwright de verificación (ver su README).
 - `.github/workflows/` — `pages.yml`, `apk.yml` (release prerelease `apk-v0.1.N`).
 
 ## Diseño
@@ -38,6 +39,11 @@ Versiones fijadas (plugin-react@4, vite@6, typescript@5) por conflicto de peer d
 ## Deep links del widget
 `misfinanzas://inicio`, `misfinanzas://voz`, `misfinanzas://nuevo/gasto`, `misfinanzas://nuevo/ingreso`.
 
+## Preferencias del usuario
+- Pide ver maquetas/ejemplos antes de desarrollar y aprueba por bloques; el APK solo cuando lo pide.
+- Prefiere pocas categorías (no crear nuevas al importar) y flujos reintentables sin duplicar.
+- Quiere ahorrar uso del plan (suscripción mensual): evitar trabajo innecesario.
+
 ## Comandos
 - `npm ci && npm run dev` / `npm run build`
 - Android: `npm run build && npx cap sync android && cd android && ./gradlew assembleRelease` (Java 21)
@@ -46,6 +52,6 @@ Versiones fijadas (plugin-react@4, vite@6, typescript@5) por conflicto de peer d
 - Fijar clave de firma en Secrets para poder actualizar sin desinstalar.
 - Alternativa futura: Google Sign-In (requiere Cloud Console).
 - Plantilla de hoja con el script ya incluido.
-- Rediseño UX hecho y probado en web, sin APK todavía: falta probarlo en el celular (Resumen, Nuevo movimiento, Ajustes, deslizar para borrar) cuando se pida un APK.
-- Feedback pendiente del usuario sobre el APK v0.1.8: selector de archivos del celular, huella al volver del selector, importación real; y lo anterior (dictado nativo, micro del widget, bloqueo con huella).
+- Rediseño UX en el APK v0.1.9 (release `apk-v0.1.9`): falta feedback del celular (Resumen, Nuevo movimiento, Ajustes, deslizar para borrar; validar «Te quedan S/ X» y categorías recientes con datos reales). Ver `docs/DISENO.md`.
+- Feedback pendiente sobre el APK v0.1.8 (sigue vigente): selector de archivos del celular, huella al volver del selector, importación real; y lo anterior (dictado nativo, micro del widget, bloqueo con huella).
 - Importar desde Excel: el usuario debe actualizar su Apps Script a la v2 para el guardado en bloque (sin ella funciona, de uno en uno).

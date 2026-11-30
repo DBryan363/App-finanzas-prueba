@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#f4f6fa;--s:#fff;--s2:#eef1f6;--ink:#0f1b2d;--ink2:#5a6478;--line:#e2e7ef;--hero:#0b1f3a;--hero2:#17345e;--gold:#c9a55a;--goldink:#8a6a28;--inc:#1f6fb2;--exp:#c8742b}
+*{box-sizing:border-box}body{margin:0;background:#dfe4ec;font-family:Inter,system-ui,sans-serif;color:var(--ink);padding:28px 24px;width:1500px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#556;margin:0 0 22px;font-size:14px}
+.fila{display:flex;gap:26px;margin-bottom:40px;align-items:flex-start}
+.col{width:390px;flex:none}.col h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hoy h3{color:#8a6a28}.nuevo h3{color:#1f6fb2}
+.tel{width:390px;height:844px;overflow:hidden;background:var(--bg);border-radius:26px;border:6px solid #1b2433;position:relative}
+.tel img{width:100%;display:block}
+.notas{flex:1;font-size:14px;line-height:1.5;padding-top:34px}.notas h2{font-size:17px;margin:0 0 8px}
+.notas li{margin-bottom:7px}.notas b{color:var(--hero)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:#0b1f3a;color:#fff;margin-right:4px}
+.p{padding:14px 16px 90px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:18px}
+.hero{background:linear-gradient(135deg,#0b1f3a,#17345e);border-radius:24px;color:#fff;padding:18px;box-shadow:0 8px 20px #0b1f3a33}
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fffffff2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px 14px;font-size:11px;text-align:center;color:var(--ink2)}
+.fab{position:absolute;left:50%;bottom:34px;margin-left:-28px;width:56px;height:56px;border-radius:18px;background:var(--hero);color:var(--gold);font-size:30px;display:grid;place-items:center;box-shadow:0 6px 14px #0004;border:4px solid var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600}
+.tabular{font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:9px;background:var(--s2);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.row{display:flex;align-items:center;gap:11px;padding:11px 14px}.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:16px 18px;top:150px}
+.dim{position:absolute;inset:0;background:#0b1f3a66}
+.cat{border:1px solid var(--line);border-radius:14px;text-align:center;padding:9px 2px;font-size:11.5px}.cat span{display:block;font-size:20px}
+.sel{border:2px solid var(--exp);background:#c8742b12;font-weight:700}
+.li{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line);font-size:14.5px}.li:last-child{border:0}
+.li .i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:var(--s2)}
+.li small{display:block;color:var(--ink2);font-size:12px}.li .ch{margin-left:auto;color:#9aa4b6;font-size:18px}
+</style></head><body>
+<h1>Mis Finanzas · Propuesta de rediseño UX/UI</h1>
+<p class="sub">A la izquierda, cómo está hoy (captura real de la app). A la derecha, la propuesta. Misma paleta navy + dorado, mismos colores de ingreso/gasto.</p>
+
+<!-- ===== RESUMEN ===== -->
+<div class="fila">
+ <div class="col hoy"><h3>Hoy · Resumen</h3><div class="tel"><img src="hoy-resumen.png"></div></div>
+ <div class="col nuevo"><h3>Propuesta · Resumen</h3>
+  <div class="tel"><div class="p">
+   <div class="hero">
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:#fffb"><span>Hola, Demo</span><span>‹ Noviembre 2026 ›</span></div>
+    <div style="margin-top:14px;font-size:11px;letter-spacing:.1em;color:var(--gold);font-weight:600">BALANCE DEL MES</div>
+    <div class="tabular" style="font-size:38px;font-weight:800;letter-spacing:-.5px">S/ 2,946.00 <span style="font-size:18px;opacity:.6">👁</span></div>
+    <div style="display:flex;gap:18px;margin-top:8px;font-size:13px" class="tabular"><span>↗ Ingresos <b>S/ 4,753</b></span><span>↘ Gastos <b>S/ 1,807</b> <span style="opacity:.6">▼7%</span></span></div>
+    <div style="margin-top:14px;font-size:11.5px;display:flex;justify-content:space-between;color:#fffc"><span>🎯 Meta de ahorro</span><span><b>100%</b> · ¡cumplida!</span></div>
+    <div style="height:6px;border-radius:9px;background:#fff3;margin-top:5px"><i style="display:block;height:100%;width:100%;border-radius:9px;background:var(--gold)"></i></div>
+   </div>
+   <div class="card" style="margin-top:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:13px"><span style="font-size:20px">💡</span><span><b>Te quedan S/ 640</b> en gastos con presupuesto.<br><span style="color:var(--ink2)">Vivienda va al 85%: cuida este mes.</span></span></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 4px 8px"><b style="font-size:15px">Gastos por categoría</b><span style="font-size:12px;color:var(--ink2)">Total S/ 1,807</span></div>
+   <div class="card" style="padding:14px">
+    <div style="display:flex;height:12px;border-radius:9px;overflow:hidden;gap:2px;margin-bottom:12px"><i style="width:56%;background:#c8742b"></i><i style="width:23%;background:#0f7b8a"></i><i style="width:10%;background:#6a4ce2"></i><i style="width:6%;background:#b23a48"></i><i style="width:5%;background:#d4a017"></i></div>
+    <div style="font-size:13px" class="tabular">
+     <div style="display:flex;gap:9px;align-items:center;margin-bottom:9px">🏠<b style="flex:1">Vivienda</b><span>S/ 1,020</span><span class="chip" style="background:#b23a4822;color:#b23a48;padding:2px 8px;font-size:11px">85%</span></div>
+     <div style="display:flex;gap:9px;align-items:center;margin-bottom:9px">🍽️<b style="flex:1">Comida</b><span>S/ 413</span><span class="chip" style="background:#1e7f4f22;color:#1e7f4f;padding:2px 8px;font-size:11px">52%</span></div>
+     <div style="display:flex;gap:9px;align-items:center">🩺<b style="flex:1">Salud</b><span>S/ 102</span><span class="chip" style="background:var(--s2);color:var(--ink2);padding:2px 8px;font-size:11px">sin tope</span></div>
+    </div>
+    <div style="text-align:center;font-size:12.5px;color:var(--inc);font-weight:600;margin-top:12px">Ver las 6 categorías ›</div>
+   </div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 4px 8px"><b style="font-size:15px">Últimos movimientos</b><span style="font-size:12.5px;color:var(--inc);font-weight:600">Ver todos</span></div>
+   <div class="card">
+    <div class="row"><div class="ic" style="background:#b23a4818">🩺</div><div style="flex:1"><b>Farmacia</b><div style="font-size:12px;color:var(--ink2)">Salud · hoy</div></div><b class="tabular">− S/ 102.00</b></div>
+    <div class="row" style="border-top:1px solid var(--line)"><div class="ic" style="background:#6a4ce218">🚌</div><div style="flex:1"><b>Taxi</b><div style="font-size:12px;color:var(--ink2)">Transporte · ayer</div></div><b class="tabular">− S/ 38.00</b></div>
+   </div>
+  </div>
+  <div class="nav"><div style="color:var(--ink);font-weight:700">⌂<br>Resumen</div><div>☰<br>Movimientos</div><div></div><div>⚙<br>Ajustes</div></div><div class="fab">+</div></div>
+ </div>
+ <div class="notas"><h2>Qué cambia y por qué</h2><ul>
+  <li><b>Meta de ahorro dentro de la tarjeta principal.</b> Hoy ocupa una tarjeta entera para una sola barra; así ganas altura y todo lo importante queda en la primera pantalla.</li>
+  <li><b>Una línea de consejo.</b> «Te quedan S/ 640 con presupuesto» responde la pregunta real de quien abre la app: <i>¿cómo voy?</i></li>
+  <li><b>Barra apilada de categorías + top 3.</b> Muestra de un vistazo en qué se va la plata. Los semáforos (85 %, 52 %) usan texto además de color por daltonismo. «Ver las 6 categorías» despliega el resto.</li>
+  <li><b>Se quita el gráfico de 6 meses de aquí.</b> Con la escala a S/ 6 K las barras salen minúsculas y no informan. Pasaría a una sección «Tendencia» plegable en Movimientos.</li>
+  <li><b>Resultado:</b> de 5 pantallas de scroll a ~1,3; el botón «+» ya no tapa contenido.</li>
+ </ul></div>
+</div>
+
+<!-- ===== REGISTRAR ===== -->
+<div class="fila">
+ <div class="col hoy"><h3>Hoy · Nuevo movimiento</h3><div class="tel"><img src="hoy-form.png"></div></div>
+ <div class="col nuevo"><h3>Propuesta · Nuevo movimiento</h3>
+  <div class="tel"><div class="dim"></div>
+   <div class="sheet" style="top:70px">
+    <div style="width:40px;height:4px;border-radius:9px;background:var(--line);margin:-6px auto 12px"></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px"><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:14px;padding:4px;font-weight:700;font-size:14px;text-align:center"><div style="background:var(--exp);color:#fff;border-radius:11px;padding:9px">Gasto</div><div style="color:var(--ink2);padding:9px">Ingreso</div></div><div style="width:46px;border-radius:14px;background:var(--hero);color:var(--gold);display:grid;place-items:center;font-size:20px">🎤</div></div>
+    <div style="text-align:center;margin:6px 0 4px"><span style="font-size:26px;color:var(--ink2);font-weight:600">S/ </span><span class="tabular" style="font-size:56px;font-weight:800;letter-spacing:-1px">25.50</span><span style="display:inline-block;width:2px;height:48px;background:var(--exp);vertical-align:middle;margin-left:2px"></span></div>
+    <div style="text-align:center;font-size:12px;color:var(--ink2);margin-bottom:12px">Comida · Vivienda tiene S/ 180 libres</div>
+    <div style="font-size:12px;color:var(--ink2);font-weight:600;margin-bottom:6px">USADAS RECIENTEMENTE</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px">
+     <div class="cat sel"><span>🍽️</span>Comida</div><div class="cat"><span>🚌</span>Transporte</div><div class="cat"><span>💡</span>Servicios</div><div class="cat"><span>🎬</span>Ocio</div>
+    </div>
+    <div style="font-size:12.5px;color:var(--inc);font-weight:600;margin-bottom:12px">Ver todas las categorías ›</div>
+    <div style="display:flex;gap:7px;margin-bottom:10px;font-size:13px;font-weight:600"><span class="chip" style="background:var(--hero);color:#fff">Hoy</span><span class="chip" style="background:var(--s2)">Ayer</span><span class="chip" style="background:var(--s2)">📅 Otra fecha</span></div>
+    <div style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink2);font-size:14px;margin-bottom:10px">✎ Nota (opcional)</div>
+    <div style="border:1.5px dashed var(--line);border-radius:14px;text-align:center;padding:10px;color:var(--inc);font-weight:700;font-size:13.5px;margin-bottom:10px">＋ Añadir otro movimiento</div>
+    <div style="background:var(--exp);color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:800;font-size:15.5px">Guardar gasto · S/ 25.50</div>
+   </div></div>
+ </div>
+ <div class="notas"><h2>Qué cambia y por qué</h2><ul>
+  <li><b>Monto protagonista, aún más grande</b> y con color de tipo: hoy «0.00» casi no se lee (gris muy claro) y parece desactivado.</li>
+  <li><b>El botón Gasto/Ingreso toma el color del tipo</b> (cobre / azul) y el botón final lo repite: «Guardar gasto · S/ 25.50». Confirma de un vistazo qué estás por guardar y cuánto.</li>
+  <li><b>Categorías recientes primero.</b> 4 favoritas según tu uso en vez de 7 iguales; el resto en «Ver todas». Menos buscar, menos toques (la mayoría de gastos se repite).</li>
+  <li><b>Fecha con atajos «Hoy / Ayer».</b> El selector nativo de fecha pide 3 toques y casi siempre es hoy o ayer.</li>
+  <li><b>Pista de presupuesto</b> bajo el monto: «te quedan S/ 180 en esta categoría» en el momento de decidir.</li>
+  <li>El botón «Guardar» gris desactivado pasa a mostrar qué falta (p. ej. «Ingresa el monto»).</li>
+ </ul></div>
+</div>
+
+<!-- ===== AJUSTES ===== -->
+<div class="fila">
+ <div class="col hoy"><h3>Hoy · Ajustes</h3><div class="tel"><img src="hoy-ajustes.png"></div></div>
+ <div class="col nuevo"><h3>Propuesta · Ajustes</h3>
+  <div class="tel"><div class="p">
+   <div style="font-size:22px;font-weight:800;margin:6px 2px 12px">Ajustes</div>
+   <div class="card" style="display:flex;gap:12px;align-items:center;padding:14px;margin-bottom:14px"><div style="width:48px;height:48px;border-radius:50%;background:var(--hero);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:19px">D</div><div style="flex:1"><b>Demo</b><div style="font-size:12.5px;color:var(--ink2)">Sol peruano (S/) · Meta S/ 1,000/mes</div></div><span style="color:var(--inc);font-weight:600;font-size:13px">Editar</span></div>
+   <div style="font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:.08em;margin:0 4px 6px">PRIVACIDAD</div>
+   <div class="card" style="margin-bottom:14px">
+    <div class="li"><div class="i">👁</div>Ocultar balance<span style="margin-left:auto;width:44px;height:26px;border-radius:99px;background:var(--hero);position:relative"><i style="position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff"></i></span></div>
+    <div class="li"><div class="i">🔒</div><div>Bloqueo con huella<small>Pide huella o PIN al abrir</small></div><span class="ch">›</span></div>
+   </div>
+   <div style="font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:.08em;margin:0 4px 6px">TU DINERO</div>
+   <div class="card" style="margin-bottom:14px">
+    <div class="li"><div class="i">🏷</div><div>Categorías<small>13 · 5 con presupuesto</small></div><span class="ch">›</span></div>
+    <div class="li"><div class="i">📥</div><div>Importar desde Excel<small>Carga datos históricos en bloque</small></div><span class="ch">›</span></div>
+    <div class="li"><div class="i">🎨</div><div>Tema<small>Sistema</small></div><span class="ch">›</span></div>
+   </div>
+   <div style="font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:.08em;margin:0 4px 6px">CONEXIÓN</div>
+   <div class="card">
+    <div class="li"><div class="i">🟢</div><div>Conectado a Google Sheets<small>Sincronizado hace 2 min</small></div><span class="ch">⟳</span></div>
+    <div class="li"><div class="i">⬆️</div><div>Actualizar script de la hoja<small>Versión 2 disponible</small></div><span class="ch">›</span></div>
+    <div class="li" style="color:#b23a48"><div class="i" style="background:#b23a4814">↪</div>Desconectar</div>
+   </div>
+  </div>
+  <div class="nav"><div>⌂<br>Resumen</div><div>☰<br>Movimientos</div><div></div><div style="color:var(--ink);font-weight:700">⚙<br>Ajustes</div></div><div class="fab">+</div></div>
+ </div>
+ <div class="notas"><h2>Qué cambia y por qué</h2><ul>
+  <li><b>De una página interminable a un menú.</b> Hoy hay ~3,5 pantallas de formularios seguidos. El menú agrupado (Privacidad · Tu dinero · Conexión) deja ver todo de un vistazo; cada fila abre su propio panel.</li>
+  <li><b>Guardado automático.</b> Desaparece el botón gris «Preferencias guardadas»: cada cambio se guarda al instante (como ya hace el interruptor de huella).</li>
+  <li><b>Perfil resumido arriba</b> (nombre, moneda, meta) con un solo «Editar».</li>
+  <li><b>Categorías en su propio panel</b>, no incrustadas a mitad de página; con el conteo de presupuestos.</li>
+  <li><b>Acciones peligrosas separadas</b> (Desconectar en rojo, al fondo y con confirmación) para no tocarlas sin querer.</li>
+  <li><b>Estado de conexión visible</b>: punto verde y «Sincronizado hace 2 min» en vez de un párrafo.</li>
+ </ul></div>
+</div>
+
+<!-- ===== EXTRAS ===== -->
+<div class="card" style="padding:20px;font-size:14px;line-height:1.55">
+ <h2 style="margin:0 0 8px;font-size:17px">Otras mejoras pequeñas (sin maqueta)</h2>
+ <ul style="margin:0;padding-left:20px">
+  <li><b>Movimientos:</b> unir las dos tarjetas de totales en una sola línea («+ S/ 4,753 · − S/ 1,807») y dejar el mes fijo arriba al hacer scroll; deslizar una fila a la izquierda para borrar (con deshacer).</li>
+  <li><b>Pantalla de conexión (primera vez):</b> asistente de 3 pasos con barra de progreso en vez de una sola pantalla de texto.</li>
+  <li><b>Estados vacíos con ilustración</b> y una acción («Aún no hay gastos este mes · Registra el primero»).</li>
+  <li><b>Accesibilidad:</b> texto secundario más oscuro (el gris actual roza el contraste mínimo), áreas táctiles ≥ 44 px en el selector de mes.</li>
+  <li><b>Micro-detalles:</b> vibración suave al guardar, mensaje «Guardado · Deshacer» abajo en vez de cerrar sin aviso.</li>
+ </ul></div>
+</body></html>

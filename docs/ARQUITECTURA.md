@@ -262,6 +262,8 @@ Esto significa que, con unos pocos miles de movimientos, el cálculo es instant�
 - Si no hay conexión, se renderiza `Conectar` (URL de Apps Script o modo demo).
 - El tema se aplica con el atributo `data-theme` en `<html>`. Si la preferencia es `sistema`, se lee `prefers-color-scheme`.
 
+> Tras el rediseño de nov 2026 (ver `docs/DISENO.md`): Ajustes es un menú con paneles `Hoja`, Resumen ya no incluye el gráfico (está en Movimientos) y el store expone `aviso`/`avisar` para el snackbar «Deshacer».
+
 ### 5.2 Páginas y componentes
 
 | Archivo | Responsabilidad |

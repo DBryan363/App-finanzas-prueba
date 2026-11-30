@@ -1,0 +1,47 @@
+const { chromium } = require('playwright');
+const D = process.argv[2];
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const errs=[]; p.on('pageerror', e=>errs.push(e.message)); p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+  await p.goto('http://localhost:5199/');
+  await p.screenshot({ path: D + '/n0-conectar.png' });
+  await p.getByRole('button',{name:'Siguiente'}).click(); await p.getByRole('button',{name:'Siguiente'}).click();
+  await p.screenshot({ path: D + '/n0b-conectar3.png' });
+  await p.getByText('Probar primero en modo demo').click();
+  await p.getByText('Balance del mes').waitFor();
+  await p.screenshot({ path: D + '/n1-resumen.png', fullPage: true });
+  await p.getByRole('button', { name: /Ver las \d+ categorías/ }).click();
+  await p.getByRole('button',{name:'Movimientos'}).click();
+  await p.getByRole('button',{name:/Tendencia/}).click();
+  await p.screenshot({ path: D + '/n2-mov.png' });
+  // form
+  const n0 = await p.evaluate(() => JSON.parse(localStorage.getItem('finanzas.demo')).movimientos.length);
+  await p.getByRole('button', { name: 'Agregar movimiento' }).click();
+  const dlg = p.getByRole('dialog');
+  await p.waitForTimeout(400);
+  await p.screenshot({ path: D + '/n3-form0.png' });
+  await dlg.getByLabel('Monto').fill('25.5');
+  await dlg.getByRole('button',{name:/Comida/}).click();
+  await dlg.getByRole('button',{name:'Ayer'}).click();
+  await p.screenshot({ path: D + '/n3-form.png' });
+  await dlg.getByRole('button',{name:/Guardar gasto · S\/\s?25\.50/}).click();
+  await p.screenshot({ path: D + '/n4-toast.png' });
+  const n1 = await p.evaluate(() => JSON.parse(localStorage.getItem('finanzas.demo')).movimientos.length);
+  await p.getByRole('button',{name:'Deshacer'}).click();
+  await p.waitForTimeout(300);
+  const n2 = await p.evaluate(() => JSON.parse(localStorage.getItem('finanzas.demo')).movimientos.length);
+  console.log('movs', n0, n1, n2);
+  // ajustes
+  await p.getByRole('button',{name:'Ajustes'}).click();
+  await p.screenshot({ path: D + '/n5-ajustes.png', fullPage: true });
+  await p.getByText('Categorías').first().click();
+  await p.screenshot({ path: D + '/n6-cats.png' });
+  await p.keyboard.press('Escape');
+  await p.getByText('Editar').click();
+  await p.getByPlaceholder('¿Cómo te llamamos?').fill('Dani');
+  await p.waitForTimeout(1200);
+  console.log('nombre', await p.evaluate(() => JSON.parse(localStorage.getItem('finanzas.demo')).config.nombre));
+  console.log('errs', errs);
+  await b.close();
+})();
