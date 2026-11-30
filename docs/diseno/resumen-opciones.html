@@ -1,0 +1,258 @@
+<title>Mis Finanzas · Resumen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: tres maquetas de celular lado a lado, con qué se quita y qué se mantiene debajo de cada una */
+:root {
+  --bg: #F1F3F8; --fg: #0B1F3A; --muted: #4b556a; --line: #D9DFEA; --panel: #FFFFFF; --gold: #8A6A22; --ok: #1F6FB2;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0A1220; --fg: #E8ECF4; --muted: #A3AEC4; --line: #25324A; --panel: #111C30; --gold: #D9B96E; --ok: #4A90D9; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0A1220; --fg: #E8ECF4; --muted: #A3AEC4; --line: #25324A; --panel: #111C30; --gold: #D9B96E; --ok: #4A90D9; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px }
+.wrap { max-width: 1120px; margin: 0 auto }
+h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; letter-spacing: -.01em }
+h2 { font-size: 20px; margin: 0 0 4px; text-wrap: balance }
+.lead { color: var(--muted); max-width: 62ch; margin: 0 0 24px }
+.diag { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 36px }
+.diag h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--gold) }
+.diag ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted) }
+.diag li { margin: 3px 0 }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 28px; align-items: start }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: center }
+.col .txt { width: 100%; max-width: 340px }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold) }
+.txt p { margin: 2px 0 8px; color: var(--muted); font-size: 14px }
+.txt dl { margin: 0; font-size: 13px; color: var(--muted) }
+.txt dt { font-weight: 700; color: var(--fg); margin-top: 8px }
+.txt dd { margin: 2px 0 0 }
+.reco { margin-top: 36px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px }
+.reco p { margin: 6px 0 0; color: var(--muted); max-width: 70ch }
+
+/* ---------- Celular (tokens de la app, siempre tema claro) ---------- */
+.ph {
+  --a-bg: #F3F5F9; --a-card: #fff; --a-ink: #0B1F3A; --a-ink2: #4b556a; --a-line: #E3E8F0;
+  --a-hero: #0B1F3A; --a-hero2: #17345e; --a-gold: #C9A55A; --a-gold-ink: #7a5d1c;
+  --a-inc: #1F6FB2; --a-exp: #C8742B;
+  width: 300px; max-width: 100%; border-radius: 34px; background: #14161c; padding: 9px; box-shadow: 0 14px 34px rgba(11,31,58,.22);
+}
+.scr { background: var(--a-bg); color: var(--a-ink); border-radius: 26px; overflow: hidden; position: relative; padding: 16px 14px 76px; min-height: 600px; font-size: 13px; line-height: 1.35 }
+.scr * { margin: 0 }
+.t { font-variant-numeric: tabular-nums }
+.row { display: flex; align-items: center; gap: 8px }
+.sp { justify-content: space-between }
+.mut { color: var(--a-ink2) }
+.nav { position: absolute; inset: auto 0 0 0; height: 62px; background: rgba(255,255,255,.96); border-top: 1px solid var(--a-line); display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 10px; font-weight: 600; color: var(--a-ink2) }
+.nav b { color: var(--a-ink) }
+.nav i { display: block; width: 20px; height: 20px; border-radius: 6px; margin: 0 auto 2px; background: currentColor; opacity: .22 }
+.nav b i { opacity: .85 }
+.fab { width: 46px; height: 46px; border-radius: 15px; background: var(--a-hero); color: var(--a-gold); font-size: 24px; display: grid; place-items: center; margin: -24px auto 0; box-shadow: 0 6px 14px rgba(11,31,58,.3); font-weight: 400 }
+.mes { font-size: 12px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center }
+.mes u { text-decoration: none; opacity: .55 }
+.eye { width: 18px; height: 18px; opacity: .5 }
+.bar { height: 5px; border-radius: 99px; background: rgba(11,31,58,.1); overflow: hidden }
+.bar > i { display: block; height: 100%; border-radius: 99px; background: var(--a-gold) }
+.stack { display: flex; gap: 2px; height: 10px; border-radius: 99px; overflow: hidden }
+.stack i { display: block }
+.ico { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; flex: none }
+.chip { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: rgba(200,116,43,.14); color: #9a531a }
+.h3 { font-size: 14px; font-weight: 700 }
+.lnk { font-size: 12px; font-weight: 600; color: var(--a-inc) }
+.card { background: var(--a-card); border-radius: 18px; border: 1px solid var(--a-line) }
+.mv { display: flex; align-items: center; gap: 9px; padding: 9px 0 }
+.mv + .mv { border-top: 1px solid var(--a-line) }
+.mv .n { flex: 1; min-width: 0 }
+.mv .n b { display: block; font-size: 13px; font-weight: 600 }
+.mv .n span { font-size: 11px; color: var(--a-ink2) }
+.exp { color: var(--a-exp); font-weight: 700 }
+.inc { color: var(--a-inc); font-weight: 700 }
+
+/* A */
+.heroA { background: linear-gradient(135deg, var(--a-hero), var(--a-hero2)); color: #fff; border-radius: 22px; padding: 14px 16px 16px; margin-top: 12px }
+.heroA .lab { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--a-gold) }
+.heroA .big { font-size: 34px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px }
+.heroA .sub { font-size: 12.5px; color: rgba(255,255,255,.82); margin-top: 6px }
+.heroA .meta { margin-top: 12px; font-size: 11.5px; color: rgba(255,255,255,.8) }
+.heroA .bar { background: rgba(255,255,255,.2); margin-top: 6px }
+.tip { font-size: 12.5px; margin: 12px 4px 0; color: var(--a-ink2) }
+.tip b { color: var(--a-ink) }
+.catA { display: flex; align-items: center; gap: 9px; padding: 7px 0 }
+.catA .n { flex: 1; min-width: 0 }
+.catA .n b { font-weight: 600; font-size: 13px }
+.catA .bar { margin-top: 4px; height: 4px }
+
+/* B */
+.bigB { font-size: 50px; font-weight: 800; letter-spacing: -.035em; line-height: 1 }
+.bigB small { font-size: 18px; font-weight: 600; letter-spacing: 0; margin-right: 4px; color: var(--a-ink2) }
+.cap { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--a-ink2) }
+.leg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--a-ink2); margin-top: 8px }
+.leg span::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 99px; background: var(--c); margin-right: 5px }
+.hair { border: 0; border-top: 1px solid var(--a-line); margin: 18px 0 }
+
+/* C */
+.ringBox { position: relative; width: 168px; height: 168px; margin: 8px auto 0 }
+.ringBox svg { width: 100%; height: 100%; transform: rotate(-90deg) }
+.ringIn { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
+.ringIn .big { font-size: 28px; font-weight: 800; letter-spacing: -.02em }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px }
+.two .card { padding: 10px 12px }
+.two .l { font-size: 11px; color: var(--a-ink2); font-weight: 600 }
+.two .v { font-size: 17px; font-weight: 800; margin-top: 2px }
+.line { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px }
+</style>
+
+<div class="wrap">
+  <h1>Resumen con menos ruido</h1>
+  <p class="lead">Tres maneras de simplificar la pestaña principal sin perder el balance, la meta, el consejo ni las categorías. Datos de ejemplo (noviembre 2026).</p>
+
+  <section class="diag">
+    <h2>Qué satura hoy</h2>
+    <ul>
+      <li>La tarjeta azul junta saludo, selector de mes, balance, ingresos, gastos, variación %, meta y su barra: siete datos antes del primer scroll.</li>
+      <li>El consejo ocupa una tarjeta aparte con dos líneas, y repite información que ya está arriba.</li>
+      <li>Cada categoría muestra icono, nombre, monto y una etiqueta de estado (“sin tope”, “80 %”), y las etiquetas compiten con los montos.</li>
+      <li>Hay tres tarjetas apiladas con el mismo peso visual, así que nada manda sobre lo demás.</li>
+    </ul>
+  </section>
+
+  <div class="grid">
+
+    <!-- ============ A ============ -->
+    <div class="col">
+      <div class="ph"><div class="scr">
+        <div class="row sp"><span class="mes">Noviembre 2026 <u>▾</u></span><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="heroA">
+          <p class="lab">Balance del mes</p>
+          <p class="big t">S/ 1,840.00</p>
+          <p class="sub t">Ingresos 4,200 · Gastos 2,360</p>
+          <div class="meta">
+            <div class="row sp"><span>Meta de ahorro</span><span class="t"><b>92 %</b> de 2,000</span></div>
+            <div class="bar"><i style="width:92%"></i></div>
+          </div>
+        </div>
+        <p class="tip"><b>Te quedan S/ 380</b> en categorías con presupuesto. Comida va al 80 %.</p>
+
+        <div class="row sp" style="margin-top:18px"><span class="h3">Gastos por categoría</span></div>
+        <div class="stack" style="margin-top:8px"><i style="width:38%;background:#17345e"></i><i style="width:27%;background:#C8742B"></i><i style="width:16%;background:#C9A55A"></i><i style="width:19%;background:#9aa6bd"></i></div>
+        <div style="margin-top:6px">
+          <div class="catA"><span class="ico" style="background:#17345e1f">🏠</span><div class="n"><b>Vivienda</b></div><span class="t"><b>S/ 900</b></span></div>
+          <div class="catA"><span class="ico" style="background:#C8742B22">🍽️</span><div class="n"><div class="row sp"><b>Comida</b><span class="chip">80 %</span></div><div class="bar"><i style="width:80%;background:#C8742B"></i></div></div><span class="t"><b>S/ 640</b></span></div>
+          <div class="catA"><span class="ico" style="background:#C9A55A33">🚌</span><div class="n"><b>Transporte</b></div><span class="t"><b>S/ 380</b></span></div>
+        </div>
+        <p class="lnk" style="margin:4px 0 0">Ver las 5 categorías ›</p>
+
+        <div class="row sp" style="margin-top:16px"><span class="h3">Últimos movimientos</span><span class="lnk">Ver todos</span></div>
+        <div style="margin-top:2px">
+          <div class="mv"><span class="ico" style="background:#C8742B22">🛒</span><div class="n"><b>Supermercado</b><span>Hoy</span></div><span class="exp t">− S/ 86.40</span></div>
+          <div class="mv"><span class="ico" style="background:#C9A55A33">🚕</span><div class="n"><b>Taxi</b><span>Ayer</span></div><span class="exp t">− S/ 18.00</span></div>
+          <div class="mv"><span class="ico" style="background:#C8742B22">🍽️</span><div class="n"><b>Almuerzo</b><span>28 nov</span></div><span class="exp t">− S/ 24.00</span></div>
+        </div>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">Opción A · Ordenada</span>
+        <h2>Misma estructura, menos capas</h2>
+        <p>La opción más segura: se reconoce de inmediato y solo baja el volumen.</p>
+        <dl>
+          <dt>Se quita</dt><dd>Saludo, flechas, variación % y la tarjeta del consejo. Las etiquetas “sin tope” y los chips verdes.</dd>
+          <dt>Se mantiene</dt><dd>Tarjeta azul con meta, balance, ingresos y gastos, consejo, barra de categorías y últimos movimientos.</dd>
+          <dt>Cambia</dt><dd>El consejo pasa a una frase suelta bajo la tarjeta. Solo se marca el estado cuando una categoría llega al 80 %, con una barra fina.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- ============ B ============ -->
+    <div class="col">
+      <div class="ph"><div class="scr" style="background:#fff">
+        <div class="row sp"><span class="mes">Noviembre <u>▾</u></span><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+
+        <p class="cap" style="margin-top:34px">Balance</p>
+        <p class="bigB t" style="margin-top:6px"><small>S/</small>1,840</p>
+        <p class="mut t" style="margin-top:10px;font-size:12.5px">Ingresaste <b style="color:var(--a-ink)">4,200</b> y gastaste <b style="color:var(--a-ink)">2,360</b></p>
+
+        <div style="margin-top:18px">
+          <div class="bar" style="height:4px"><i style="width:92%"></i></div>
+          <p class="mut t" style="margin-top:6px;font-size:11.5px">92 % de tu meta de S/ 2,000</p>
+        </div>
+
+        <hr class="hair">
+        <p style="font-size:13.5px;line-height:1.4">Te quedan <b>S/ 380</b> con presupuesto.<br><span class="mut">Comida va al 80 %.</span></p>
+
+        <hr class="hair">
+        <div class="stack"><i style="width:38%;background:#17345e"></i><i style="width:27%;background:#C8742B"></i><i style="width:16%;background:#C9A55A"></i><i style="width:19%;background:#cfd6e4"></i></div>
+        <div class="leg"><span style="--c:#17345e">Vivienda 900</span><span style="--c:#C8742B">Comida 640</span><span style="--c:#C9A55A">Transporte 380</span><span style="--c:#cfd6e4">+2 más</span></div>
+
+        <hr class="hair">
+        <div class="row sp"><span class="cap">Recientes</span><span class="lnk">Todos</span></div>
+        <div style="margin-top:2px">
+          <div class="mv"><div class="n"><b>Supermercado</b><span>Hoy</span></div><span class="exp t">− 86.40</span></div>
+          <div class="mv"><div class="n"><b>Taxi</b><span>Ayer</span></div><span class="exp t">− 18.00</span></div>
+          <div class="mv"><div class="n"><b>Almuerzo</b><span>28 nov</span></div><span class="exp t">− 24.00</span></div>
+        </div>
+
+        <div class="nav" style="background:#fff"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">Opción B · Minimalista</span>
+        <h2>Un número grande y aire</h2>
+        <p>Sin tarjetas ni fondos de color: separa con espacio y líneas finas. Se lee como una frase.</p>
+        <dl>
+          <dt>Se quita</dt><dd>La tarjeta azul, los iconos de categoría, las etiquetas de estado y las tarjetas con borde.</dd>
+          <dt>Se mantiene</dt><dd>Balance, ingresos y gastos (en una frase), meta, consejo, barra de categorías y movimientos recientes.</dd>
+          <dt>Cambia</dt><dd>Las categorías se resumen en una barra con leyenda de las 3 principales. El detalle completo queda en Movimientos.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- ============ C ============ -->
+    <div class="col">
+      <div class="ph"><div class="scr">
+        <div class="row sp"><span class="mes">Noviembre 2026 <u>▾</u></span><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+
+        <div class="ringBox">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(11,31,58,.1)" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="#C9A55A" stroke-width="10" stroke-linecap="round" stroke-dasharray="289 314"/></svg>
+          <div class="ringIn"><p class="cap">Balance</p><p class="big t">S/ 1,840</p><p class="mut t" style="font-size:11.5px">92 % de tu meta</p></div>
+        </div>
+
+        <div class="two">
+          <div class="card"><p class="l">Ingresos</p><p class="v inc t">S/ 4,200</p></div>
+          <div class="card"><p class="l">Gastos</p><p class="v exp t">S/ 2,360</p></div>
+        </div>
+        <p class="tip" style="text-align:center"><b>Te quedan S/ 380</b> con presupuesto · Comida al 80 %</p>
+
+        <div class="card" style="margin-top:14px;padding:12px 14px">
+          <div class="row sp"><span class="h3">En qué gastas</span><span class="lnk">Ver todo ›</span></div>
+          <div class="stack" style="margin-top:9px"><i style="width:38%;background:#17345e"></i><i style="width:27%;background:#C8742B"></i><i style="width:16%;background:#C9A55A"></i><i style="width:19%;background:#9aa6bd"></i></div>
+          <div class="leg"><span style="--c:#17345e">Vivienda</span><span style="--c:#C8742B">Comida</span><span style="--c:#C9A55A">Transporte</span></div>
+        </div>
+
+        <div class="card line" style="margin-top:10px">
+          <div class="row"><span class="ico" style="background:#C8742B22">🛒</span><div><b style="font-size:13px">Supermercado</b><br><span class="mut" style="font-size:11px">Último · Hoy</span></div></div>
+          <span class="exp t">− S/ 86.40</span>
+        </div>
+        <p class="lnk" style="text-align:center;margin-top:10px">Ver todos los movimientos ›</p>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">Opción C · Un vistazo</span>
+        <h2>El anillo cuenta la historia</h2>
+        <p>La meta de ahorro se vuelve el centro de la pantalla. Cabe todo en una pantalla sin scroll.</p>
+        <dl>
+          <dt>Se quita</dt><dd>La lista de categorías en el Resumen y 3 de los 4 movimientos recientes.</dd>
+          <dt>Se mantiene</dt><dd>Balance, meta, ingresos, gastos, consejo, barra de categorías, el último movimiento y el acceso a todos.</dd>
+          <dt>Cambia</dt><dd>Ingresos y gastos van en dos tarjetas con su color (azul y cobre). Sin meta de ahorro, el anillo muestra el gasto contra el presupuesto.</dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="reco">
+    <h2>Recomendación</h2>
+    <p>Empezar por la A: conserva lo que ya conoces (tarjeta azul, dorado, categorías con icono) y es el cambio más pequeño en el código, solo en <code>Resumen.tsx</code>. Si después de una semana sigue sintiéndose cargada, pasamos a la B. La C es la más limpia, pero esconde las categorías, así que conviene solo si las consultas poco desde el Resumen.</p>
+    <p>En las tres se mantienen la paleta navy y dorado, azul para ingresos y cobre para gastos, el modo privado del ojo y el modo oscuro.</p>
+  </section>
+</div>
