@@ -17,7 +17,9 @@ Versiones fijadas (plugin-react@4, vite@6, typescript@5) por conflicto de peer d
 - `apps-script/Code.gs` — backend que el usuario pega en su hoja (hojas Movimientos, Categorias, Config; acciones setup/agregar/editar/borrar/guardarCategorias/guardarConfig; v2 añade agregarVarios/borrarVarios para importar en bloque, con salto de id repetidos). Cambiarlo obliga a cada usuario a re-desplegar: preferir guardar cosas nuevas en Config.
 - `src/api/` — `types.ts` (interfaz `Almacen`), `sheets.ts` (POST `text/plain` para evitar preflight CORS), `demo.ts` (localStorage).
 - `src/lib/` — `store.tsx` (estado, actualizaciones optimistas con setState funcional), `interpretar.ts` (parser NLP local de frases de voz; palabras aprendidas en Config clave `palabras`), `voz.ts` (nativo vs Web Speech), `nativo.ts` (widget, deep links, botón atrás, pausa/vuelta), `seguridad.ts` (bloqueo con huella; prefs por celular en localStorage `finanzas.seguridad`; `VITE_PROBAR_SEGURIDAD=1` lo simula en web), `excel.ts` (lee .xlsx con fflate+DOMParser y .csv), `importar.ts` (columnas, fechas, montos, emparejado de categorías → «Pendiente»), `format.ts`, `stats.ts`.
-- `src/components/`, `src/pages/` (Resumen, Movimientos, Ajustes, Conectar), `src/App.tsx`, `src/index.css`.
+- `src/components/` — `FormMovimiento` (varios movimientos a la vez), `Bloqueo` y `AjustesSeguridad` (huella), `Importar` (asistente de importación desde Excel: tipo y archivo → categorías → revisión → avance/corte/final), `Hoja` (panel deslizable; pila de paneles abiertos para el botón atrás).
+- `src/pages/` (Resumen, Movimientos —admite `soloCategoria` para ver una categoría de todos los meses—, Ajustes, Conectar), `src/App.tsx`, `src/index.css`.
+- `public/plantilla.xlsx` — plantilla de importación (columnas Fecha, Categoría, Monto, Descripción opcional).
 - `android/…/pe/misfinanzas/app/` — `MainActivity`, `WidgetPlugin` (`FinanzasWidget`), `FinanzasWidget` (AppWidget 4x1). Layout en `res/layout/widget_finanzas.xml`.
 - `.github/workflows/` — `pages.yml`, `apk.yml` (release prerelease `apk-v0.1.N`).
 
@@ -25,6 +27,11 @@ Versiones fijadas (plugin-react@4, vite@6, typescript@5) por conflicto de peer d
 - Paleta corporativa: navy `#0B1F3A`/`#17345e`, dorado `#C9A55A`. Ingreso azul `#1F6FB2` (oscuro `#4A90D9`), gasto cobre `#C8742B` (oscuro `#C97F3A`). Verde/rojo descartados (daltonismo).
 - Modo oscuro por `data-theme` en `<html>` con variables CSS.
 - Clases `.card`, `.input`, `.btn*` van dentro de `@layer components` (si no, pisan utilidades de Tailwind).
+
+## Importar desde Excel
+- Se elige Gastos o Ingresos y se adjunta .xlsx/.csv. Categoría: igual → palabra conocida → parecida (≥60 %) → «Pendiente» (única categoría que se crea: `pend-gasto`/`pend-ingreso`).
+- Ids `imp-<lote>-<fila>`: reintentar no duplica y «Deshacer» borra por prefijo. La importación en curso se guarda en `localStorage` (`finanzas.importacion`) y el historial en `finanzas.importaciones`.
+- Detalle en `docs/ARQUITECTURA.md` §6.5.
 
 ## Deep links del widget
 `misfinanzas://inicio`, `misfinanzas://voz`, `misfinanzas://nuevo/gasto`, `misfinanzas://nuevo/ingreso`.
@@ -37,5 +44,5 @@ Versiones fijadas (plugin-react@4, vite@6, typescript@5) por conflicto de peer d
 - Fijar clave de firma en Secrets para poder actualizar sin desinstalar.
 - Alternativa futura: Google Sign-In (requiere Cloud Console).
 - Plantilla de hoja con el script ya incluido.
-- Feedback pendiente del usuario sobre APK v0.1.3 (dictado nativo y micro del widget).
+- Feedback pendiente del usuario sobre el APK v0.1.8: selector de archivos del celular, huella al volver del selector, importación real; y lo anterior (dictado nativo, micro del widget, bloqueo con huella).
 - Importar desde Excel: el usuario debe actualizar su Apps Script a la v2 para el guardado en bloque (sin ella funciona, de uno en uno).
