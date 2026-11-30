@@ -24,6 +24,8 @@ Versiones fijadas (plugin-react@4, vite@6, typescript@5) por conflicto de peer d
 - `.github/workflows/` — `pages.yml`, `apk.yml` (release prerelease `apk-v0.1.N`).
 
 ## Diseño
+- Rediseño UX (nov 2026): Resumen = tarjeta principal con meta de ahorro + consejo («Te quedan S/ X» o gasto diario) + barra apilada de categorías (top 3, «Ver las N»); la tendencia de 6 meses vive plegada en Movimientos. Nuevo movimiento = monto grande del color del tipo, 4 categorías recientes (por uso), atajos Hoy/Ayer, pista de presupuesto y botón «Guardar gasto · S/ X». Ajustes = menú agrupado (Privacidad · Tu dinero · Conexión) con paneles `Hoja` y guardado automático (sin botón Guardar). Movimientos: deslizar una fila a la izquierda borra. `aviso`/`avisar(texto, deshacer?)` del store muestra el snackbar «… · Deshacer». Conectar = asistente de 3 pasos.
+- `dark:` de Tailwind sigue `data-theme` (`@custom-variant` en index.css), no el modo del sistema.
 - Paleta corporativa: navy `#0B1F3A`/`#17345e`, dorado `#C9A55A`. Ingreso azul `#1F6FB2` (oscuro `#4A90D9`), gasto cobre `#C8742B` (oscuro `#C97F3A`). Verde/rojo descartados (daltonismo).
 - Modo oscuro por `data-theme` en `<html>` con variables CSS.
 - Clases `.card`, `.input`, `.btn*` van dentro de `@layer components` (si no, pisan utilidades de Tailwind).
@@ -44,5 +46,6 @@ Versiones fijadas (plugin-react@4, vite@6, typescript@5) por conflicto de peer d
 - Fijar clave de firma en Secrets para poder actualizar sin desinstalar.
 - Alternativa futura: Google Sign-In (requiere Cloud Console).
 - Plantilla de hoja con el script ya incluido.
+- Rediseño UX hecho y probado en web, sin APK todavía: falta probarlo en el celular (Resumen, Nuevo movimiento, Ajustes, deslizar para borrar) cuando se pida un APK.
 - Feedback pendiente del usuario sobre el APK v0.1.8: selector de archivos del celular, huella al volver del selector, importación real; y lo anterior (dictado nativo, micro del widget, bloqueo con huella).
 - Importar desde Excel: el usuario debe actualizar su Apps Script a la v2 para el guardado en bloque (sin ella funciona, de uno en uno).

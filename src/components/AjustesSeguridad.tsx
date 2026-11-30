@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Lock, Smartphone } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import { autenticar, comprobarDispositivo, guardarSeguridad, Rebloqueo, seguridadDisponible, useSeguridad } from '../lib/seguridad';
 
 function Interruptor({ activo, etiqueta, onCambio, desactivado }: { activo: boolean; etiqueta: string; onCambio(): void; desactivado?: boolean }) {
@@ -30,7 +30,7 @@ function Opcion({ titulo, detalle, children }: { titulo: string; detalle?: strin
 }
 
 /** Bloqueo con huella, registro rápido y pantalla privada. Solo en el APK; se guarda en este celular. */
-export function AjustesSeguridad() {
+export function AjustesSeguridad({ plano = false }: { plano?: boolean }) {
   const s = useSeguridad();
   const [aviso, setAviso] = useState('');
   const [ocupado, setOcupado] = useState(false);
@@ -51,10 +51,10 @@ export function AjustesSeguridad() {
   const tiempos: [Rebloqueo, string][] = [['salir', 'Al salir'], ['1', '1 minuto'], ['5', '5 minutos']];
 
   return (
-    <section className="card p-4">
-      <h2 className="mb-3 flex items-center gap-1.5 text-sm font-semibold">
-        <Lock size={15} /> Seguridad <span className="font-normal text-ink-2">· solo en este celular</span>
-      </h2>
+    <section className={plano ? '' : 'card p-4'}>
+      {plano
+        ? <p className="mb-3 text-xs text-ink-2">Estas opciones valen solo para este celular.</p>
+        : <h2 className="mb-3 flex items-center gap-1.5 text-sm font-semibold"><Lock size={15} /> Seguridad <span className="font-normal text-ink-2">· solo en este celular</span></h2>}
       <Opcion titulo="Bloquear con huella" detalle="Si la huella falla, puedes usar el PIN o patrón del celular.">
         <Interruptor activo={s.bloqueo} etiqueta="Bloquear con huella" onCambio={cambiarBloqueo} desactivado={ocupado} />
       </Opcion>
@@ -83,8 +83,7 @@ export function AjustesSeguridad() {
 
 export function SiPierdesElCelular() {
   return (
-    <section className="card p-4">
-      <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold"><Smartphone size={15} /> Si pierdes el celular</h2>
+    <section>
       <ol className="list-decimal space-y-1 pl-5 text-sm text-ink-2">
         <li>Bloquéalo o bórralo a distancia con <b className="text-ink">Encontrar mi dispositivo</b> de Google.</li>
         <li>En tu hoja: <b className="text-ink">Extensiones › Apps Script › Implementar › Administrar implementaciones › Archivar</b>. Esta app dejará de tener acceso a tus datos.</li>

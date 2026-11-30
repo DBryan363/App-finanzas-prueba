@@ -34,7 +34,7 @@ function useTema(tema?: string) {
 }
 
 export default function App() {
-  const { conexion, datos, cargando, sincronizando, error, limpiarError } = useFinanzas();
+  const { conexion, datos, cargando, sincronizando, error, limpiarError, aviso, avisar } = useFinanzas();
   const [pestana, setPestana] = useState<Pestana>('resumen');
   const [mes, setMes] = useState(mesActual());
   /** Movimientos de una sola categoría, de todos los meses (p. ej. los «Pendiente» tras importar). */
@@ -165,6 +165,13 @@ export default function App() {
         <div className="fixed inset-x-3 bottom-24 z-40 mx-auto flex max-w-md items-start gap-2 rounded-xl bg-danger p-3 text-sm text-white shadow-lg">
           <span className="flex-1">{error}</span>
           <button onClick={limpiarError} aria-label="Cerrar"><X size={18} /></button>
+        </div>
+      )}
+
+      {aviso && (
+        <div role="status" className="fixed inset-x-3 bottom-24 z-[60] mx-auto flex max-w-sm items-center gap-3 rounded-xl bg-hero px-4 py-3 text-sm font-medium text-white shadow-lg dark:bg-surface-2">
+          <span className="flex-1">{aviso.texto}</span>
+          {aviso.deshacer && <button className="font-bold text-gold" onClick={() => { aviso.deshacer?.(); avisar('Listo, deshecho'); }}>Deshacer</button>}
         </div>
       )}
 

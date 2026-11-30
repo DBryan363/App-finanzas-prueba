@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /* Paleta: azul marino corporativo + dorado sobrio.
    Ingresos (azul) y gastos (cobre) validados para daltonismo. */
@@ -8,7 +9,7 @@
   --surface: #ffffff;
   --surface-2: #eef1f6;
   --ink: #0f1b2d;
-  --ink-2: #5a6478;
+  --ink-2: #4b556a;
   --line: #e2e7ef;
   --hero: #0b1f3a;
   --hero-2: #17345e;
@@ -77,6 +78,7 @@ body {
 .btn:disabled { opacity: .5; }
 .btn-primary { background: var(--hero); color: #fff; }
 :root[data-theme='dark'] .btn-primary { background: var(--gold); color: #0a1220; }
+.chip { display: inline-flex; align-items: center; gap: .4rem; border-radius: 9999px; padding: .5rem .9rem; font-weight: 600; font-size: 13px; }
 .btn-ghost { background: var(--surface-2); color: var(--ink); }
 }
 .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem); }

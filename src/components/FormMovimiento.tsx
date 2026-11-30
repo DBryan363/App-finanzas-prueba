@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Lock, Mic, Plus, Sparkles, Trash2, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, CalendarDays, Lock, Mic, Plus, Sparkles, Trash2, X } from 'lucide-react';
 import { Categoria, Movimiento, Tipo } from '../api/types';
-import { dinero, fechaLegible, hoyISO, uid } from '../lib/format';
+import { claveMes, dinero, fechaLegible, hoyISO, uid } from '../lib/format';
 import { aprender, Interpretacion, interpretarVarios, leerAprendidas } from '../lib/interpretar';
 import { Escucha, escuchar, vozDisponible } from '../lib/voz';
 import { useFinanzas } from '../lib/store';
@@ -31,7 +31,7 @@ const valor = (b: Borrador) => Number(b.monto.replace(',', '.'));
 const completo = (b: Borrador) => valor(b) > 0 && !!b.categoria && !!b.fecha;
 
 export function FormMovimiento({ abierta, editar, tipoInicial = 'gasto', conVoz = false, rapido = false, onCerrar }: Props) {
-  const { datos, guardarMovimiento, agregarMovimientos, borrarMovimiento, guardarConfig } = useFinanzas();
+  const { datos, guardarMovimiento, agregarMovimientos, borrarMovimiento, guardarConfig, avisar } = useFinanzas();
   const [lista, setLista] = useState<{ items: Borrador[]; activo: number }>({ items: [vacio(tipoInicial)], activo: 0 });
   const [confirmar, setConfirmar] = useState(false);
   // Dictado por voz
@@ -124,12 +124,15 @@ export function FormMovimiento({ abierta, editar, tipoInicial = 'gasto', conVoz 
   const sinCategoria = items.filter((b) => !b.categoria).length;
   const totalTipo = (t: Tipo) => items.reduce((s, b) => s + (b.tipo === t && valor(b) > 0 ? valor(b) : 0), 0);
 
+  const verbo = actual.tipo === 'ingreso' ? 'ingreso' : 'gasto';
   const textoBoton = editar
     ? 'Guardar cambios'
-    : !varios ? 'Guardar'
-    : !incompletos.length ? `Guardar ${items.length} movimientos`
-    : sinMonto ? `Falta ${sinMonto} monto${sinMonto > 1 ? 's' : ''}`
-    : `Falta ${sinCategoria} categoría${sinCategoria > 1 ? 's' : ''}`;
+    : !varios
+      ? !(valor(actual) > 0) ? 'Ingresa el monto' : !actual.categoria ? 'Elige la categoría' : `Guardar ${verbo} · ${dinero(valor(actual), moneda)}`
+      : !incompletos.length ? `Guardar ${items.length} movimientos`
+      : sinMonto ? `Falta ${sinMonto} monto${sinMonto > 1 ? 's' : ''}`
+      : `Falta ${sinCategoria} categoría${sinCategoria > 1 ? 's' : ''}`;
+  const colorBoton = actual.tipo === 'ingreso' ? 'bg-income' : 'bg-expense';
 
   const guardar = () => {
     if (incompletos.length || !datos) return;
@@ -157,6 +160,12 @@ export function FormMovimiento({ abierta, editar, tipoInicial = 'gasto', conVoz 
     }
     if (cambio) guardarConfig({ ...datos.config, palabras: JSON.stringify(palabras) });
     onCerrar();
+    if (editar) avisar('Cambios guardados');
+    else {
+      const ids = movs.map((m) => m.id);
+      avisar(movs.length > 1 ? `${movs.length} movimientos guardados` : 'Movimiento guardado', () => ids.forEach((id) => borrarMovimiento(id)));
+    }
+    try { navigator.vibrate?.(15); } catch {}
   };
 
   const titulo = editar ? 'Editar movimiento' : varios ? `Nuevos movimientos · ${items.length}` : 'Nuevo movimiento';
@@ -174,7 +183,7 @@ export function FormMovimiento({ abierta, editar, tipoInicial = 'gasto', conVoz 
             <button
               key={t}
               onClick={() => cambiar(t !== actual.tipo ? { tipo: t, categoria: '' } : {})}
-              className={`rounded-lg py-2 text-sm font-semibold capitalize transition ${actual.tipo === t ? 'bg-surface shadow-sm ' + (t === 'ingreso' ? 'text-income' : 'text-expense') : 'text-ink-2'}`}
+              className={`rounded-lg py-2.5 text-sm font-bold capitalize transition ${actual.tipo === t ? 'text-white shadow-sm ' + (t === 'ingreso' ? 'bg-income' : 'bg-expense') : 'text-ink-2'}`}
             >
               {t === 'gasto' ? 'Gasto' : 'Ingreso'}
             </button>
@@ -220,6 +229,8 @@ export function FormMovimiento({ abierta, editar, tipoInicial = 'gasto', conVoz 
               b={b}
               numero={varios ? i + 1 : 0}
               categorias={(datos?.categorias ?? []).filter((c) => c.tipo === b.tipo)}
+              recientes={recientes(datos?.movimientos ?? [], b.tipo)}
+              gastado={(catId, fecha) => (datos?.movimientos ?? []).filter((m) => m.categoria === catId && m.tipo === 'gasto' && claveMes(m.fecha) === claveMes(fecha) && m.id !== editar?.id).reduce((a, m) => a + m.monto, 0)}
               moneda={moneda}
               enfocar={!editar && !conVoz && !b.monto}
               onCambio={cambiar}
@@ -252,20 +263,52 @@ export function FormMovimiento({ abierta, editar, tipoInicial = 'gasto', conVoz 
               <button className="btn btn-ghost text-danger" onClick={() => setConfirmar(true)} aria-label="Borrar"><Trash2 size={18} /></button>
             )
           )}
-          <button className="btn btn-primary flex-1" disabled={incompletos.length > 0} onClick={guardar}>{textoBoton}</button>
+          <button className={`btn flex-1 py-3.5 text-[15.5px] font-extrabold text-white ${colorBoton}`} disabled={incompletos.length > 0} onClick={guardar}>{textoBoton}</button>
         </div>
       </div>
     </Hoja>
   );
 }
 
+/** Ids de categorías según el uso reciente (las más repetidas en los últimos 120 movimientos del tipo). */
+function recientes(movs: Movimiento[], tipo: Tipo): string[] {
+  const cuenta = new Map<string, number>();
+  [...movs].filter((m) => m.tipo === tipo).sort((a, b) => b.creado.localeCompare(a.creado)).slice(0, 120)
+    .forEach((m) => cuenta.set(m.categoria, (cuenta.get(m.categoria) ?? 0) + 1));
+  return [...cuenta.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+}
+
+const sumarDias = (iso: string, n: number) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const f = new Date(y, m - 1, d + n);
+  return `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
+};
+
 /** Movimiento abierto: monto, categorías, fecha y nota. Si es el único, se ve como el formulario de siempre. */
-function Detalle({ b, numero, categorias, moneda, enfocar, onCambio, onQuitar }: {
-  b: Borrador; numero: number; categorias: Categoria[]; moneda?: string; enfocar: boolean;
+function Detalle({ b, numero, categorias, recientes: usadas, gastado, moneda, enfocar, onCambio, onQuitar }: {
+  b: Borrador; numero: number; categorias: Categoria[]; recientes: string[]; gastado(cat: string, fecha: string): number; moneda?: string; enfocar: boolean;
   onCambio(c: Partial<Borrador>): void; onQuitar?(): void;
 }) {
   const enLista = numero > 0;
   const falta = !!b.interp && !completo(b);
+  const [todas, setTodas] = useState(false);
+  const color = b.tipo === 'ingreso' ? 'text-income' : 'text-expense';
+
+  // Las 4 más usadas (completando con el orden normal); la elegida siempre se ve
+  const orden = [...usadas.map((id) => categorias.find((c) => c.id === id)).filter((c): c is Categoria => !!c), ...categorias.filter((c) => !usadas.includes(c.id))];
+  let visibles = orden.slice(0, 4);
+  const elegida = categorias.find((c) => c.id === b.categoria);
+  if (elegida && !visibles.some((c) => c.id === elegida.id)) visibles = [...visibles.slice(0, 3), elegida];
+  const lista = todas || categorias.length <= 5 ? categorias : visibles;
+
+  // Pista de presupuesto de la categoría elegida
+  const tope = elegida && b.tipo === 'gasto' && typeof elegida.presupuesto === 'number' && elegida.presupuesto > 0 ? elegida.presupuesto : null;
+  const libre = tope !== null ? tope - gastado(elegida!.id, b.fecha) - (valor(b) > 0 ? valor(b) : 0) : null;
+
+  const hoy = hoyISO();
+  const ayer = sumarDias(hoy, -1);
+  const atajo = (activo: boolean) => `chip ${activo ? 'bg-hero text-white dark:bg-gold dark:text-[#0a1220]' : 'bg-surface-2'}`;
+
   return (
     <div className={enLista ? `rounded-2xl border-[1.5px] p-3 ${falta ? 'border-expense' : 'border-ink'}` : ''}>
       {enLista && (
@@ -274,48 +317,60 @@ function Detalle({ b, numero, categorias, moneda, enfocar, onCambio, onQuitar }:
           {onQuitar && <button onClick={onQuitar} className="flex shrink-0 items-center gap-0.5 text-danger"><X size={13} /> Quitar</button>}
         </div>
       )}
-      <label className={`block text-center ${enLista ? 'mb-3' : 'mb-5'}`}>
-        {!enLista && <span className="text-xs font-medium uppercase tracking-wider text-ink-2">Monto</span>}
+      <label className={`block text-center ${enLista ? 'mb-3' : 'mb-2'}`}>
         <div className="mt-1 flex items-baseline justify-center gap-2">
-          <span className={`font-semibold text-ink-2 ${enLista ? 'text-xl' : 'text-2xl'}`}>{moneda === 'PEN' ? 'S/' : moneda}</span>
+          <span className={`font-semibold text-ink-2 ${enLista ? 'text-xl' : 'text-3xl'}`}>{moneda === 'PEN' ? 'S/' : moneda}</span>
           <input
             autoFocus={enfocar}
             inputMode="decimal"
             placeholder="0.00"
+            aria-label="Monto"
             value={b.monto}
             onChange={(e) => onCambio({ monto: e.target.value.replace(/[^\d.,]/g, '') })}
             style={{ width: `${Math.max(b.monto.length, 4) + 0.6}ch` }}
-            className={`tabular max-w-[70vw] bg-transparent text-center font-bold outline-none placeholder:text-line ${enLista ? 'text-3xl' : 'text-4xl'}`}
+            className={`tabular max-w-[70vw] bg-transparent text-center font-extrabold tracking-tight outline-none placeholder:text-ink-2/40 ${color} ${enLista ? 'text-4xl' : 'text-6xl'}`}
           />
         </div>
       </label>
+      {!enLista && (
+        <p className="mb-4 min-h-4 text-center text-xs text-ink-2">
+          {libre !== null && (libre >= 0
+            ? <>{elegida!.nombre} · te quedarán <b className="text-ink">{dinero(libre, moneda)}</b> de tu tope</>
+            : <b className="text-danger">{elegida!.nombre} · te pasas {dinero(-libre, moneda)} de tu tope</b>)}
+        </p>
+      )}
 
       {falta && enLista && !b.categoria && <p className="-mt-1 mb-2 text-center text-xs font-semibold text-expense">Elige la categoría: la recordaré para la próxima vez</p>}
-      {!enLista && <p className="mb-2 text-sm font-medium text-ink-2">Categoría</p>}
-      <div className={`grid grid-cols-4 gap-2 ${enLista ? 'mb-3' : 'mb-5'}`}>
-        {categorias.map((c) => (
+      {!enLista && <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-2">{todas ? 'Categorías' : 'Usadas recientemente'}</p>}
+      <div className={`grid grid-cols-4 gap-2 ${enLista ? 'mb-3' : 'mb-2'}`}>
+        {lista.map((c) => (
           <button
             key={c.id}
             onClick={() => onCambio({ categoria: c.id })}
-            className={`flex flex-col items-center gap-1 rounded-xl border text-xs transition ${enLista ? 'p-1.5' : 'p-2'} ${b.categoria === c.id ? 'border-ink bg-surface-2 font-semibold' : 'border-line'}`}
+            aria-pressed={b.categoria === c.id}
+            className={`flex flex-col items-center gap-1 rounded-xl border text-xs transition ${enLista ? 'p-1.5' : 'p-2.5'} ${b.categoria === c.id ? (b.tipo === 'ingreso' ? 'border-2 border-income bg-income/10' : 'border-2 border-expense bg-expense/10') + ' font-bold' : 'border-line'}`}
           >
-            <span className={enLista ? 'text-lg' : 'text-xl'}>{c.icono}</span>
+            <span className={enLista ? 'text-lg' : 'text-2xl'}>{c.icono}</span>
             <span className="line-clamp-1">{c.nombre}</span>
           </button>
         ))}
         {!categorias.length && <p className="col-span-4 text-sm text-ink-2">Crea categorías de {b.tipo} en Ajustes.</p>}
       </div>
+      {categorias.length > 5 && (
+        <button type="button" onClick={() => setTodas(!todas)} className={`mb-3 text-sm font-semibold text-income ${enLista ? '' : 'mt-1'}`}>
+          {todas ? 'Ver menos ‹' : 'Ver todas las categorías ›'}
+        </button>
+      )}
 
-      <div className="grid grid-cols-2 gap-3">
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-ink-2">Fecha</span>
-          <input type="date" className="input" value={b.fecha} onChange={(e) => onCambio({ fecha: e.target.value })} />
-        </label>
-        <label className="text-sm">
-          <span className="mb-1 block font-medium text-ink-2">Nota</span>
-          <input className="input" placeholder="Opcional" value={b.nota} onChange={(e) => onCambio({ nota: e.target.value })} maxLength={80} />
+      <div className="mb-3 flex flex-wrap gap-2 text-sm">
+        <button type="button" onClick={() => onCambio({ fecha: hoy })} className={atajo(b.fecha === hoy)}>Hoy</button>
+        <button type="button" onClick={() => onCambio({ fecha: ayer })} className={atajo(b.fecha === ayer)}>Ayer</button>
+        <label className={`${atajo(b.fecha !== hoy && b.fecha !== ayer)} relative cursor-pointer`}>
+          <CalendarDays size={14} /> {b.fecha !== hoy && b.fecha !== ayer ? fechaLegible(b.fecha) : 'Otra fecha'}
+          <input type="date" aria-label="Fecha" value={b.fecha} max={sumarDias(hoy, 1)} onChange={(e) => e.target.value && onCambio({ fecha: e.target.value })} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
         </label>
       </div>
+      <input className="input" aria-label="Nota" placeholder="Nota (opcional)" value={b.nota} onChange={(e) => onCambio({ nota: e.target.value })} maxLength={80} />
     </div>
   );
 }

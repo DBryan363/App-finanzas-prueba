@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { ChevronDown, Search, X } from 'lucide-react';
 import { Movimiento } from '../api/types';
 import { FilaMovimiento } from '../components/FilaMovimiento';
+import { GraficoTendencia } from '../components/GraficoTendencia';
 import { SelectorMes } from '../components/SelectorMes';
 import { dinero, fechaLegible } from '../lib/format';
-import { delMes, totales } from '../lib/stats';
+import { delMes, tendencia, totales } from '../lib/stats';
 import { useFinanzas } from '../lib/store';
 
 type Filtro = 'todos' | 'ingreso' | 'gasto';
@@ -19,7 +20,9 @@ interface Props {
 }
 
 export function Movimientos({ mes, setMes, onEditar, soloCategoria, onQuitarCategoria }: Props) {
-  const { datos } = useFinanzas();
+  const { datos, borrarMovimiento, guardarMovimiento, avisar } = useFinanzas();
+  const [verTendencia, setVerTendencia] = useState(false);
+  const [sabeDeslizar, setSabeDeslizar] = useState(() => { try { return !!localStorage.getItem('finanzas.deslizar'); } catch { return false; } });
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [busca, setBusca] = useState('');
   if (!datos) return null;
@@ -39,7 +42,7 @@ export function Movimientos({ mes, setMes, onEditar, soloCategoria, onQuitarCate
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="sticky top-0 z-20 -mx-4 flex items-center justify-between bg-bg/95 px-4 py-2 backdrop-blur">
         <h1 className="text-xl font-bold">Movimientos</h1>
         {!cat && <SelectorMes mes={mes} onCambio={setMes} />}
       </div>
@@ -69,12 +72,31 @@ export function Movimientos({ mes, setMes, onEditar, soloCategoria, onQuitarCate
         ))}
       </div>
 
-      <div className="tabular grid grid-cols-2 gap-3 text-sm">
-        <div className="card px-4 py-3"><p className="text-xs text-ink-2">Ingresos</p><p className="font-semibold text-income">+ {dinero(t.ingresos, config.moneda)}</p></div>
-        <div className="card px-4 py-3"><p className="text-xs text-ink-2">Gastos</p><p className="font-semibold">− {dinero(t.gastos, config.moneda)}</p></div>
+      <div className="tabular card flex items-center justify-around px-4 py-2.5 text-sm" aria-label="Totales">
+        <span className="font-semibold text-income">+ {dinero(t.ingresos, config.moneda)}</span>
+        <span className="h-4 w-px bg-line" />
+        <span className="font-semibold">− {dinero(t.gastos, config.moneda)}</span>
       </div>
 
-      {!lista.length && <p className="card p-6 text-center text-sm text-ink-2">No hay movimientos para mostrar.</p>}
+      {!cat && (
+        <section className="card overflow-hidden">
+          <button onClick={() => setVerTendencia(!verTendencia)} className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold" aria-expanded={verTendencia}>
+            Tendencia de los últimos 6 meses
+            <ChevronDown size={18} className={`text-ink-2 transition ${verTendencia ? 'rotate-180' : ''}`} />
+          </button>
+          {verTendencia && <div className="px-4 pb-4"><GraficoTendencia datos={tendencia(datos.movimientos, mes)} moneda={config.moneda} /></div>}
+        </section>
+      )}
+
+      {!lista.length && (
+        <div className="card p-8 text-center">
+          <p className="text-3xl">🧾</p>
+          <p className="mt-2 font-semibold">{q || filtro !== 'todos' ? 'Nada coincide con tu búsqueda' : 'Aún no hay movimientos'}</p>
+          <p className="mt-1 text-sm text-ink-2">{q || filtro !== 'todos' ? 'Prueba con otro filtro o palabra.' : 'Toca + para registrar el primero.'}</p>
+        </div>
+      )}
+
+      {lista.length > 0 && !sabeDeslizar && <p className="-mb-2 text-center text-[11px] text-ink-2">Desliza un movimiento a la izquierda para borrarlo</p>}
 
       {[...grupos.entries()].map(([fecha, movs]) => {
         const dia = totales(movs);
@@ -85,7 +107,8 @@ export function Movimientos({ mes, setMes, onEditar, soloCategoria, onQuitarCate
               <span className="tabular">{dinero(dia.balance, config.moneda)}</span>
             </div>
             <div className="divide-y divide-line">
-              {movs.map((m) => <FilaMovimiento key={m.id} m={m} cat={catDe(m.categoria)} moneda={config.moneda} onClick={() => onEditar(m)} />)}
+              {movs.map((m) => <FilaMovimiento key={m.id} m={m} cat={catDe(m.categoria)} moneda={config.moneda} onClick={() => onEditar(m)}
+                onBorrar={() => { try { localStorage.setItem('finanzas.deslizar', '1'); } catch {} setSabeDeslizar(true); borrarMovimiento(m.id); avisar('Movimiento borrado', () => guardarMovimiento(m, true)); }} />)}
             </div>
           </section>
         );

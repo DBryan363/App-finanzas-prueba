@@ -3,12 +3,25 @@ import { Check, Copy, ExternalLink, Loader2, PlayCircle, ShieldCheck } from 'luc
 import codigo from '../../apps-script/Code.gs?raw';
 import { useFinanzas } from '../lib/store';
 
-const PASOS = [
-  <>Crea una hoja nueva en Google Sheets.</>,
-  <>En la hoja: <b>Extensiones → Apps Script</b>. Borra lo que haya, pega el código y guarda (💾).</>,
-  <><b>Implementar → Nueva implementación</b> → tipo <b>Aplicación web</b>. Ejecutar como: <b>Yo</b>. Acceso: <b>Cualquier usuario</b>.</>,
-  <>Autoriza los permisos. Si ves «Google no verificó esta app», toca <b>Configuración avanzada → Ir a…</b> (es tu propio script).</>,
-  <>Copia la <b>URL de la aplicación web</b> (termina en <code>/exec</code>) y pégala abajo.</>,
+const PASOS: { titulo: string; items: React.ReactNode[] }[] = [
+  {
+    titulo: 'Prepara tu hoja',
+    items: [
+      <>Crea una hoja nueva en Google Sheets.</>,
+      <>En la hoja: <b>Extensiones → Apps Script</b>. Borra lo que haya, pega el código y guarda (💾).</>,
+    ],
+  },
+  {
+    titulo: 'Publícala',
+    items: [
+      <><b>Implementar → Nueva implementación</b> → tipo <b>Aplicación web</b>. Ejecutar como: <b>Yo</b>. Acceso: <b>Cualquier usuario</b>.</>,
+      <>Autoriza los permisos. Si ves «Google no verificó esta app», toca <b>Configuración avanzada → Ir a…</b> (es tu propio script).</>,
+    ],
+  },
+  {
+    titulo: 'Pega la URL',
+    items: [<>Copia la <b>URL de la aplicación web</b> (termina en <code>/exec</code>) y pégala abajo.</>],
+  },
 ];
 
 export function Conectar() {
@@ -17,6 +30,7 @@ export function Conectar() {
   const [copiado, setCopiado] = useState(false);
   const [estado, setEstado] = useState<'idle' | 'cargando'>('idle');
   const [error, setError] = useState('');
+  const [paso, setPaso] = useState(0);
 
   const copiar = async () => {
     try { await navigator.clipboard.writeText(codigo); setCopiado(true); setTimeout(() => setCopiado(false), 2500); }
@@ -46,8 +60,15 @@ export function Conectar() {
           Tus datos quedan solo en tu Google Drive. Nadie más tiene acceso.
         </p>
 
+        <div className="mb-4" aria-label={`Paso ${paso + 1} de ${PASOS.length}`}>
+          <div className="mb-1.5 flex gap-1.5">
+            {PASOS.map((_, i) => <i key={i} className={`h-1.5 flex-1 rounded-full ${i <= paso ? 'bg-hero dark:bg-gold' : 'bg-surface-2'}`} />)}
+          </div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-2">Paso {paso + 1} de {PASOS.length} · {PASOS[paso].titulo}</p>
+        </div>
+
         <ol className="mb-4 space-y-3 text-sm">
-          {PASOS.map((p, i) => (
+          {PASOS[paso].items.map((p, i) => (
             <li key={i} className="flex gap-3">
               <span className="grid size-6 shrink-0 place-items-center rounded-full bg-hero text-xs font-semibold text-white">{i + 1}</span>
               <span className="leading-relaxed">{p}</span>
@@ -55,11 +76,22 @@ export function Conectar() {
           ))}
         </ol>
 
-        <div className="mb-4 grid grid-cols-2 gap-2">
-          <a className="btn btn-ghost text-sm" href="https://sheets.new" target="_blank" rel="noreferrer"><ExternalLink size={16} /> Nueva hoja</a>
-          <button className="btn btn-ghost text-sm" onClick={copiar}>{copiado ? <><Check size={16} className="text-ok" /> Copiado</> : <><Copy size={16} /> Copiar código</>}</button>
-        </div>
+        {paso === 0 && (
+          <div className="mb-4 grid grid-cols-2 gap-2">
+            <a className="btn btn-ghost text-sm" href="https://sheets.new" target="_blank" rel="noreferrer"><ExternalLink size={16} /> Nueva hoja</a>
+            <button className="btn btn-ghost text-sm" onClick={copiar}>{copiado ? <><Check size={16} className="text-ok" /> Copiado</> : <><Copy size={16} /> Copiar código</>}</button>
+          </div>
+        )}
 
+        {paso < PASOS.length - 1 && (
+          <div className="flex gap-2">
+            {paso > 0 && <button className="btn btn-ghost" onClick={() => setPaso(paso - 1)}>Atrás</button>}
+            <button className="btn btn-primary flex-1" onClick={() => setPaso(paso + 1)}>Siguiente</button>
+          </div>
+        )}
+
+        {paso === PASOS.length - 1 && (
+          <>
         <label className="mb-3 block text-sm">
           <span className="mb-1 block font-medium text-ink-2">URL del script</span>
           <input className="input" placeholder="https://script.google.com/macros/s/…/exec" value={url} onChange={(e) => setUrl(e.target.value)} autoComplete="off" />
@@ -69,6 +101,9 @@ export function Conectar() {
         <button className="btn btn-primary w-full" disabled={!urlValida || estado === 'cargando'} onClick={conectar}>
           {estado === 'cargando' ? <><Loader2 size={18} className="animate-spin" /> Preparando tu hoja…</> : 'Conectar'}
         </button>
+        <button className="mt-2 w-full py-2 text-sm font-medium text-ink-2" onClick={() => setPaso(paso - 1)}>‹ Atrás</button>
+          </>
+        )}
       </section>
 
       <button className="btn w-full border border-line bg-surface text-sm" onClick={usarDemo}>

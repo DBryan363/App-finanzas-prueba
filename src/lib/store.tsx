@@ -48,6 +48,8 @@ function crearAlmacen(c: Conexion): Almacen | null {
   return c.modo === 'demo' ? new AlmacenDemo() : new AlmacenSheets(c.url);
 }
 
+export interface Aviso { id: number; texto: string; deshacer?: () => void }
+
 interface Ctx {
   conexion: Conexion;
   datos: Datos | null;
@@ -55,6 +57,9 @@ interface Ctx {
   sincronizando: boolean;
   error: string | null;
   limpiarError(): void;
+  /** Mensaje breve abajo («Guardado · Deshacer»); desaparece solo. */
+  aviso: Aviso | null;
+  avisar(texto: string, deshacer?: () => void): void;
   conectarSheets(url: string): Promise<void>;
   usarDemo(): void;
   desconectar(): void;
@@ -84,6 +89,12 @@ export function ProveedorFinanzas({ children }: { children: ReactNode }) {
   const [cargando, setCargando] = useState(false);
   const [pendientes, setPendientes] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<Aviso | null>(null);
+  const avisar = useCallback((texto: string, deshacer?: () => void) => {
+    const id = Date.now();
+    setAviso({ id, texto, deshacer });
+    setTimeout(() => setAviso((a) => (a?.id === id ? null : a)), deshacer ? 5000 : 2500);
+  }, []);
   const almacen = useMemo(() => crearAlmacen(conexion), [conexion]);
   const datosRef = useRef(datos);
   datosRef.current = datos;
@@ -173,6 +184,7 @@ export function ProveedorFinanzas({ children }: { children: ReactNode }) {
     conexion, datos, cargando, error,
     sincronizando: pendientes > 0,
     limpiarError: () => setError(null),
+    aviso, avisar,
     async conectarSheets(url) {
       const limpia = url.trim();
       const a = new AlmacenSheets(limpia);
