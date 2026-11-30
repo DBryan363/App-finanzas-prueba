@@ -42,6 +42,9 @@ export interface Almacen {
   agregar(m: Movimiento): Promise<void>;
   editar(m: Movimiento): Promise<void>;
   borrar(id: string): Promise<void>;
+  /** Importación en bloque. Salta los id que ya existen (reintentar no duplica). `alAvanzar` recibe cuántos lleva. */
+  agregarVarios(ms: Movimiento[], alAvanzar?: (n: number) => void): Promise<void>;
+  borrarVarios(ids: string[]): Promise<void>;
   guardarCategorias(c: Categoria[]): Promise<void>;
   guardarConfig(c: Config): Promise<void>;
 }

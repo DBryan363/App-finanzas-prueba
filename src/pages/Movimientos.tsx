@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { Movimiento } from '../api/types';
 import { FilaMovimiento } from '../components/FilaMovimiento';
 import { SelectorMes } from '../components/SelectorMes';
@@ -9,7 +9,16 @@ import { useFinanzas } from '../lib/store';
 
 type Filtro = 'todos' | 'ingreso' | 'gasto';
 
-export function Movimientos({ mes, setMes, onEditar }: { mes: string; setMes(m: string): void; onEditar(m: Movimiento): void }) {
+interface Props {
+  mes: string;
+  setMes(m: string): void;
+  onEditar(m: Movimiento): void;
+  /** Mostrar solo esta categoría, de todos los meses. */
+  soloCategoria?: string | null;
+  onQuitarCategoria?(): void;
+}
+
+export function Movimientos({ mes, setMes, onEditar, soloCategoria, onQuitarCategoria }: Props) {
   const { datos } = useFinanzas();
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [busca, setBusca] = useState('');
@@ -17,8 +26,9 @@ export function Movimientos({ mes, setMes, onEditar }: { mes: string; setMes(m: 
   const { categorias, config } = datos;
   const catDe = (id: string) => categorias.find((c) => c.id === id);
   const q = busca.trim().toLowerCase();
+  const cat = soloCategoria ? catDe(soloCategoria) : undefined;
 
-  const lista = delMes(datos.movimientos, mes)
+  const lista = (cat ? datos.movimientos.filter((m) => m.categoria === cat.id) : delMes(datos.movimientos, mes))
     .filter((m) => filtro === 'todos' || m.tipo === filtro)
     .filter((m) => !q || m.nota.toLowerCase().includes(q) || (catDe(m.categoria)?.nombre ?? '').toLowerCase().includes(q))
     .sort((a, b) => (b.fecha + b.creado).localeCompare(a.fecha + a.creado));
@@ -31,8 +41,16 @@ export function Movimientos({ mes, setMes, onEditar }: { mes: string; setMes(m: 
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold">Movimientos</h1>
-        <SelectorMes mes={mes} onCambio={setMes} />
+        {!cat && <SelectorMes mes={mes} onCambio={setMes} />}
       </div>
+
+      {cat && (
+        <div className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-sm">
+          <span>{cat.icono}</span>
+          <span className="flex-1"><b>{cat.nombre}</b> <span className="text-ink-2">· todos los meses · {lista.length}</span></span>
+          <button onClick={onQuitarCategoria} className="rounded-full p-1 text-ink-2" aria-label="Quitar filtro de categoría"><X size={16} /></button>
+        </div>
+      )}
 
       <div className="relative">
         <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-2" />

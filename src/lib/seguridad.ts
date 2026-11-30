@@ -80,6 +80,11 @@ export function aplicarPrivacidad() {
 let autenticandoHasta = 0;
 export const autenticandoAhora = () => Date.now() < autenticandoHasta;
 
+/** El selector de archivos también pausa la app: esa salida no debe volver a bloquear. */
+export function eligiendoArchivo(abierto: boolean) {
+  autenticandoHasta = abierto ? Date.now() + 10 * 60_000 : Date.now() + 1500;
+}
+
 /** ¿Se puede activar el bloqueo en este celular? Devuelve un mensaje si no. */
 export async function comprobarDispositivo(): Promise<string | null> {
   try {

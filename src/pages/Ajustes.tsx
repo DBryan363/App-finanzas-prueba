@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, LogOut, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { ExternalLink, FileUp, LogOut, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { AlmacenDemo } from '../api/demo';
 import { Categoria, Config, Tipo } from '../api/types';
 import { AjustesSeguridad, SiPierdesElCelular } from '../components/AjustesSeguridad';
 import { Hoja } from '../components/Hoja';
+import { Importar } from '../components/Importar';
+import codigoScript from '../../apps-script/Code.gs?raw';
 import { MONEDAS, uid } from '../lib/format';
 import { leerAprendidas, normalizar, PALABRAS_BASE } from '../lib/interpretar';
 import { useFinanzas } from '../lib/store';
@@ -11,8 +13,9 @@ import { useFinanzas } from '../lib/store';
 const COLORES = ['#1F6FB2', '#0F7B8A', '#C8742B', '#6A4CE2', '#D4A017', '#B23A48', '#1E7F4F', '#5B6B8C'];
 const ICONOS = ['💼', '💻', '✨', '📈', '🎁', '🍽️', '🛒', '🚌', '🚗', '🏠', '💡', '📱', '🩺', '🎓', '🎬', '👕', '✈️', '🐾', '💳', '📦'];
 
-export function Ajustes() {
-  const { datos, conexion, guardarConfig, guardarCategorias, desconectar, recargar, cargando } = useFinanzas();
+export function Ajustes({ verCategoria }: { verCategoria(id: string): void }) {
+  const { datos, conexion, guardarConfig, guardarCategorias, desconectar, recargar, cargando, importacion, historialImportaciones, deshacerImportacion } = useFinanzas();
+  const [importando, setImportando] = useState(false);
   const [cfg, setCfg] = useState<Config | null>(datos?.config ?? null);
   const [editCat, setEditCat] = useState<Categoria | null>(null);
   const [tipoCat, setTipoCat] = useState<Tipo>('gasto');
@@ -134,7 +137,41 @@ export function Ajustes() {
           )}
           <button className="btn btn-ghost text-sm text-danger" onClick={desconectar}><LogOut size={16} /> {conexion?.modo === 'demo' ? 'Salir del demo' : 'Desconectar'}</button>
         </div>
+
+        {conexion?.modo === 'sheets' && <ActualizarScript />}
+
+        <div className="border-t border-line pt-3">
+          <button className="btn btn-ghost w-full" onClick={() => setImportando(true)}><FileUp size={17} /> Importar desde Excel</button>
+          <p className="mt-1.5 text-xs text-ink-2">Carga movimientos históricos en bloque: Fecha, Categoría, Monto y Descripción (opcional).</p>
+          {importacion && importacion.fase !== 'listo' && (
+            <button onClick={() => setImportando(true)} className="mt-2 w-full rounded-xl bg-expense/10 px-3 py-2 text-left text-sm">
+              <b>{importacion.fase === 'enviando' ? 'Importando…' : 'Importación sin terminar'}</b>
+              <span className="block text-xs text-ink-2">{importacion.archivo} · toca para {importacion.fase === 'enviando' ? 'ver el avance' : 'reintentar o deshacer'}</span>
+            </button>
+          )}
+          {historialImportaciones.length > 0 && (
+            <div className="mt-3">
+              <p className="mb-1.5 text-xs font-semibold text-ink-2">Importaciones</p>
+              <ul className="divide-y divide-line rounded-xl border border-line">
+                {historialImportaciones.map((h) => (
+                  <li key={h.lote} className="flex items-center gap-2 px-3 py-2 text-sm">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-medium">{h.archivo}</span>
+                      <span className="block text-xs text-ink-2">{new Date(h.fecha).toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' })} · {h.cantidad} {h.tipo === 'gasto' ? 'gastos' : 'ingresos'}</span>
+                    </span>
+                    <button
+                      className="rounded-lg bg-danger/10 px-2.5 py-1 text-xs font-semibold text-danger"
+                      onClick={() => { if (confirm(`¿Borrar los ${h.cantidad} movimientos importados de «${h.archivo}»?`)) deshacerImportacion(h.lote); }}
+                    >Deshacer</button>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1 text-xs text-ink-2">Deshacer borra solo los movimientos de esa importación.</p>
+            </div>
+          )}
+        </div>
       </section>
+      <Importar abierta={importando} onCerrar={() => setImportando(false)} verCategoria={verCategoria} />
 
       {conexion?.modo === 'sheets' && <SiPierdesElCelular />}
 
@@ -142,6 +179,25 @@ export function Ajustes() {
         existe={!!editCat && datos.categorias.some((x) => x.id === editCat.id)}
         enUso={!!editCat && datos.movimientos.some((m) => m.categoria === editCat.id)} />
     </div>
+  );
+}
+
+/** Pasos para pegar la versión nueva del script sin cambiar la URL. */
+function ActualizarScript() {
+  const [copiado, setCopiado] = useState(false);
+  const copiar = async () => {
+    try { await navigator.clipboard.writeText(codigoScript); setCopiado(true); setTimeout(() => setCopiado(false), 2500); } catch {}
+  };
+  return (
+    <details className="rounded-xl bg-surface-2 px-3 py-2 text-sm">
+      <summary className="cursor-pointer font-medium">Actualizar el script de tu hoja</summary>
+      <ol className="mt-2 list-decimal space-y-1 pl-5 text-ink-2">
+        <li><button className="font-semibold text-income underline" onClick={copiar}>{copiado ? 'Código copiado ✓' : 'Copia el código nuevo'}</button>.</li>
+        <li>En tu hoja: <b className="text-ink">Extensiones › Apps Script</b>. Borra todo, pega el código y guarda.</li>
+        <li><b className="text-ink">Implementar › Administrar implementaciones › ✏️ Editar</b>, en Versión elige <b className="text-ink">Nueva versión</b> e Implementar.</li>
+      </ol>
+      <p className="mt-2 text-xs text-ink-2">La URL no cambia, así que no hay que tocar nada en la app. La versión 2 guarda las importaciones en bloque.</p>
+    </details>
   );
 }
 

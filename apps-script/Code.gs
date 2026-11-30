@@ -9,10 +9,14 @@
  *  4. Autoriza los permisos y copia la URL que termina en /exec.
  *  5. Pégala en la app. La app crea las pestañas y da formato a la hoja.
  *
+ * Para actualizar el script (por ejemplo, a la versión 2 con importación en bloque):
+ *  pega este archivo encima del anterior y guarda. Luego Implementar → Administrar implementaciones →
+ *  ✏️ Editar → Versión: «Nueva versión» → Implementar. La URL /exec no cambia.
+ *
  * La URL funciona como una contraseña: no la compartas.
  */
 
-const VERSION = 1;
+const VERSION = 2;
 
 const HOJAS = {
   Movimientos: ['id', 'fecha', 'tipo', 'categoria', 'monto', 'nota', 'creado'],
@@ -64,6 +68,8 @@ function doPost(e) {
         case 'agregar': agregarMovimiento(body.mov); return { ok: true };
         case 'editar': editarMovimiento(body.mov); return { ok: true };
         case 'borrar': borrarMovimiento(body.id); return { ok: true };
+        case 'agregarVarios': return agregarVarios(body.movs);
+        case 'borrarVarios': return borrarVarios(body.ids);
         case 'guardarCategorias': guardarCategorias(body.categorias); return { ok: true };
         case 'guardarConfig': guardarConfig(body.config); return { ok: true };
         default: throw new Error('Acción no válida: ' + body.accion);
@@ -181,6 +187,46 @@ function editarMovimiento(m) {
 function borrarMovimiento(id) {
   const sh = SpreadsheetApp.getActive().getSheetByName('Movimientos');
   sh.deleteRow(buscarFila(sh, id));
+}
+
+/**
+ * Importación en bloque: escribe todas las filas de una vez.
+ * Salta los id que ya están, así reintentar una carga cortada no duplica nada.
+ */
+function agregarVarios(movs) {
+  const lista = movs || [];
+  const sh = SpreadsheetApp.getActive().getSheetByName('Movimientos');
+  const ultima = sh.getLastRow();
+  const ya = new Set(ultima > 1 ? sh.getRange(2, 1, ultima - 1, 1).getValues().map((r) => String(r[0])) : []);
+  const nuevas = [];
+  lista.forEach((m) => {
+    if (!m || !m.id || ya.has(String(m.id))) return;
+    ya.add(String(m.id));
+    nuevas.push(filaMovimiento(m));
+  });
+  if (nuevas.length) sh.getRange(ultima + 1, 1, nuevas.length, 7).setValues(nuevas);
+  return { ok: true, agregados: nuevas.length, saltados: lista.length - nuevas.length };
+}
+
+/** Borra varios movimientos por id (para deshacer una importación). */
+function borrarVarios(ids) {
+  const quitar = new Set((ids || []).map(String));
+  const sh = SpreadsheetApp.getActive().getSheetByName('Movimientos');
+  const ultima = sh.getLastRow();
+  if (ultima < 2 || !quitar.size) return { ok: true, borrados: 0 };
+  // Sheets no deja borrar todas las filas sin congelar: deja siempre una vacía al final
+  if (sh.getMaxRows() === ultima) sh.insertRowAfter(ultima);
+  const col = sh.getRange(2, 1, ultima - 1, 1).getValues();
+  let borrados = 0;
+  // De abajo hacia arriba, borrando cada tramo de filas seguidas de una vez
+  for (let i = col.length - 1; i >= 0; i--) {
+    if (!quitar.has(String(col[i][0]))) continue;
+    const fin = i;
+    while (i > 0 && quitar.has(String(col[i - 1][0]))) i--;
+    sh.deleteRows(i + 2, fin - i + 1);
+    borrados += fin - i + 1;
+  }
+  return { ok: true, borrados: borrados };
 }
 
 function reescribir(nombre, filasNuevas) {

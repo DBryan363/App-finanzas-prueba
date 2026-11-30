@@ -3,6 +3,7 @@ import { Home, List, Loader2, Plus, Settings, X } from 'lucide-react';
 import { Movimiento, Tipo } from './api/types';
 import { Bloqueo } from './components/Bloqueo';
 import { FormMovimiento } from './components/FormMovimiento';
+import { cerrarHojaAbierta } from './components/Hoja';
 import { dinero, dineroOculto, mesActual, mesLargo } from './lib/format';
 import { actualizarWidget, escucharAccesos, escucharPausa } from './lib/nativo';
 import { aplicarPrivacidad, autenticandoAhora, bloqueoActivo, leerSeguridad, minutosRebloqueo, useSeguridad } from './lib/seguridad';
@@ -36,6 +37,9 @@ export default function App() {
   const { conexion, datos, cargando, sincronizando, error, limpiarError } = useFinanzas();
   const [pestana, setPestana] = useState<Pestana>('resumen');
   const [mes, setMes] = useState(mesActual());
+  /** Movimientos de una sola categoría, de todos los meses (p. ej. los «Pendiente» tras importar). */
+  const [soloCategoria, setSoloCategoria] = useState<string | null>(null);
+  useEffect(() => { if (pestana !== 'movimientos') setSoloCategoria(null); }, [pestana]);
   const [form, setForm] = useState<Form>(CERRADO);
   useTema(datos?.config.tema);
 
@@ -59,6 +63,7 @@ export default function App() {
         },
         () => {
           if (estado.current.form.abierto) { setForm(CERRADO); return true; }
+          if (cerrarHojaAbierta()) return true;
           if (estado.current.bloqueado) return false;
           if (estado.current.pestana !== 'resumen') { setPestana('resumen'); return true; }
           return false;
@@ -152,8 +157,8 @@ export default function App() {
 
       <main className="px-4 pb-32 pt-4">
         {pestana === 'resumen' && <Resumen mes={mes} setMes={setMes} onEditar={editar} verTodos={() => setPestana('movimientos')} />}
-        {pestana === 'movimientos' && <Movimientos mes={mes} setMes={setMes} onEditar={editar} />}
-        {pestana === 'ajustes' && <Ajustes />}
+        {pestana === 'movimientos' && <Movimientos mes={mes} setMes={setMes} onEditar={editar} soloCategoria={soloCategoria} onQuitarCategoria={() => setSoloCategoria(null)} />}
+        {pestana === 'ajustes' && <Ajustes verCategoria={(id) => { setSoloCategoria(id); setPestana('movimientos'); window.scrollTo(0, 0); }} />}
       </main>
 
       {error && (

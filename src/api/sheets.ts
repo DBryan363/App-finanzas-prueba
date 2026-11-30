@@ -47,6 +47,25 @@ export class AlmacenSheets implements Almacen {
   async agregar(mov: Movimiento) { await this.post({ accion: 'agregar', mov }); }
   async editar(mov: Movimiento) { await this.post({ accion: 'editar', mov }); }
   async borrar(id: string) { await this.post({ accion: 'borrar', id }); }
+
+  /** true si el script pegado es anterior a la versión 2 (sin acciones en bloque): se envía de uno en uno. */
+  scriptAntiguo = false;
+  private async enBloque(body: object, unoPorUno: () => Promise<void>) {
+    if (!this.scriptAntiguo) {
+      try { await this.post(body); return; }
+      catch (e: any) { if (!/no válida/i.test(e?.message ?? '')) throw e; this.scriptAntiguo = true; }
+    }
+    await unoPorUno();
+  }
+  async agregarVarios(movs: Movimiento[], alAvanzar?: (n: number) => void) {
+    await this.enBloque({ accion: 'agregarVarios', movs }, async () => {
+      for (let i = 0; i < movs.length; i++) { await this.agregar(movs[i]); alAvanzar?.(i + 1); }
+    });
+    alAvanzar?.(movs.length);
+  }
+  async borrarVarios(ids: string[]) {
+    await this.enBloque({ accion: 'borrarVarios', ids }, async () => { for (const id of ids) await this.borrar(id); });
+  }
   async guardarCategorias(categorias: Categoria[]) { await this.post({ accion: 'guardarCategorias', categorias }); }
   async guardarConfig(config: Config) { await this.post({ accion: 'guardarConfig', config }); }
 }

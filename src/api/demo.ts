@@ -73,6 +73,14 @@ export class AlmacenDemo implements Almacen {
   agregar(m: Movimiento) { return this.cambiar((d) => d.movimientos.push({ ...m, creado: m.creado || new Date().toISOString() })); }
   editar(m: Movimiento) { return this.cambiar((d) => { d.movimientos = d.movimientos.map((x) => (x.id === m.id ? m : x)); }); }
   borrar(id: string) { return this.cambiar((d) => { d.movimientos = d.movimientos.filter((x) => x.id !== id); }); }
+  agregarVarios(ms: Movimiento[], alAvanzar?: (n: number) => void) {
+    return this.cambiar((d) => {
+      const ya = new Set(d.movimientos.map((m) => m.id));
+      d.movimientos.push(...ms.filter((m) => !ya.has(m.id)));
+      alAvanzar?.(ms.length);
+    });
+  }
+  borrarVarios(ids: string[]) { const q = new Set(ids); return this.cambiar((d) => { d.movimientos = d.movimientos.filter((x) => !q.has(x.id)); }); }
   guardarCategorias(c: Categoria[]) { return this.cambiar((d) => { d.categorias = c; }); }
   guardarConfig(c: Config) { return this.cambiar((d) => { d.config = c; }); }
   static reiniciar() { try { localStorage.removeItem(KEY); } catch {} }

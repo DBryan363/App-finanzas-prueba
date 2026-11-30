@@ -1,8 +1,24 @@
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+
+/** Paneles abiertos, el último encima. El botón «atrás» de Android cierra el de arriba. */
+const abiertas: { current: () => void }[] = [];
+export function cerrarHojaAbierta() {
+  const h = abiertas[abiertas.length - 1];
+  if (!h) return false;
+  h.current();
+  return true;
+}
 
 /** Panel que sube desde abajo (estilo app móvil). */
 export function Hoja({ abierta, titulo, onCerrar, children }: { abierta: boolean; titulo: string; onCerrar(): void; children: ReactNode }) {
+  const cerrar = useRef(onCerrar);
+  cerrar.current = onCerrar;
+  useEffect(() => {
+    if (!abierta) return;
+    abiertas.push(cerrar);
+    return () => { abiertas.splice(abiertas.indexOf(cerrar), 1); };
+  }, [abierta]);
   useEffect(() => {
     if (!abierta) return;
     const f = (e: KeyboardEvent) => e.key === 'Escape' && onCerrar();
