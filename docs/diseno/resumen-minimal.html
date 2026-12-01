@@ -1,0 +1,303 @@
+<title>Mis Finanzas · Resumen en calma</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap">
+<style>
+/* Layout: principios y selector de estilo arriba; luego tres versiones minimalistas (la tercera con su detalle al tocar) */
+:root {
+  --bg: #F6F3EE; --fg: #2C3A4B; --muted: #5F6E7F; --line: #E3DDD2; --panel: #FFFFFF; --gold: #8A6A22; --sel: #2C3A4B; --selink: #FFFFFF;
+  --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #131B2B; --fg: #E8EEF7; --muted: #A5B2C6; --line: #2A3750; --panel: #1B2638; --gold: #E1C27C; --sel: #E8EEF7; --selink: #131B2B; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #131B2B; --fg: #E8EEF7; --muted: #A5B2C6; --line: #2A3750; --panel: #1B2638; --gold: #E1C27C; --sel: #E8EEF7; --selink: #131B2B; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px }
+.wrap { max-width: 1120px; margin: 0 auto }
+h1 { font-size: clamp(25px, 4vw, 34px); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; font-weight: 800 }
+h2 { font-size: 20px; margin: 0 0 4px; text-wrap: balance; font-weight: 800 }
+.lead { color: var(--muted); max-width: 66ch; margin: 0 0 22px }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 10px }
+.panel ul { margin: 0; padding-left: 18px; color: var(--muted) }
+.panel li { margin: 4px 0 }
+.panel b { color: var(--fg) }
+.top { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; align-items: start }
+.cmp { width: 100%; border-collapse: collapse; font-size: 14px }
+.cmp th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0 8px 6px 0 }
+.cmp td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line) }
+.cmp td:first-child { font-weight: 700 }
+.sel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 30px }
+.sel span { font-size: 13px; color: var(--muted); margin-right: 4px }
+.sel button { font: inherit; font-size: 13px; font-weight: 700; padding: 7px 15px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer }
+.sel button[aria-pressed="true"] { background: var(--sel); color: var(--selink); border-color: var(--sel) }
+.sel button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 28px; align-items: start }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: center }
+.col .txt { width: 100%; max-width: 340px }
+.tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold) }
+.txt p { margin: 2px 0 8px; color: var(--muted); font-size: 14px }
+.txt dl { margin: 0; font-size: 13px; color: var(--muted) }
+.txt dt { font-weight: 800; color: var(--fg); margin-top: 8px }
+.txt dd { margin: 2px 0 0 }
+.reco { margin-top: 40px }
+.reco p { margin: 6px 0 0; color: var(--muted); max-width: 72ch }
+
+/* ---------- Celular: tokens por estilo ---------- */
+.ph { width: 300px; max-width: 100%; border-radius: 38px; background: #14161c; padding: 9px; box-shadow: 0 16px 36px rgba(30,40,60,.22) }
+.scr { background: var(--bg); color: var(--ink); border-radius: 30px; overflow: hidden; position: relative; padding: 20px 20px 84px; min-height: 660px; font-family: var(--body); font-size: 13.5px; line-height: 1.4 }
+.scr * { margin: 0 }
+.p1 { --bg: #F3F8FC; --card: #FFFFFF; --ink: #1E3550; --ink2: #566B82; --line: #DDE7F1; --pri: #3B73A8; --warn: #E39A5C; --warn-ink: #9A5420; --warn-soft: #FCEBDD; --over-a: #B9602F; --over-b: #E39A5C; --ok: #5B8FC0; --track: #E3ECF5; --head: 'Nunito', sans-serif; --body: 'Nunito', sans-serif; --navbg: rgba(255,255,255,.95); --fab: #3B73A8; --fabink: #fff; --shadow: 0 4px 14px rgba(59,115,168,.12) }
+.p2 { --bg: #FBF5EC; --card: #FFFDF8; --ink: #3A2E2A; --ink2: #7A6A60; --line: #EADFCD; --pri: #2F6F8F; --warn: #E07A5F; --warn-ink: #A8452D; --warn-soft: #FBE3DB; --over-a: #B2442C; --over-b: #E07A5F; --ok: #4A8DB5; --track: #F0E6D6; --head: 'Fredoka', sans-serif; --body: 'Nunito', sans-serif; --navbg: rgba(255,253,248,.96); --fab: #E07A5F; --fabink: #fff; --shadow: 0 4px 14px rgba(160,110,60,.14) }
+.p3 { --bg: #162036; --card: #1F2D4A; --ink: #EEF3FB; --ink2: #A9B7CE; --line: #2D3E61; --pri: #8DBBEA; --warn: #F2A365; --warn-ink: #FFC9A0; --warn-soft: rgba(242,163,101,.16); --over-a: #E0813F; --over-b: #F2A365; --ok: #7FB0E3; --track: #2D3E61; --head: 'Quicksand', sans-serif; --body: 'Nunito', sans-serif; --navbg: rgba(31,45,74,.96); --fab: #F2A365; --fabink: #162036; --shadow: 0 4px 14px rgba(0,0,0,.25) }
+.t { font-variant-numeric: tabular-nums }
+.row { display: flex; align-items: center; gap: 8px }
+.sp { justify-content: space-between }
+.hi { font-family: var(--head); font-size: 17px; font-weight: 700 }
+.pill { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px; background: var(--card); color: var(--ink2); box-shadow: var(--shadow) }
+.hero { margin-top: 30px }
+.hero .lab { font-size: 13px; font-weight: 700; color: var(--ink2) }
+.hero .num { font-family: var(--head); font-size: 50px; font-weight: 700; line-height: 1.05; letter-spacing: -.015em; margin-top: 4px }
+.hero .num small { font-size: 20px; font-weight: 600; margin-right: 6px; color: var(--ink2) }
+.hero .sub { font-size: 13px; color: var(--ink2); margin-top: 6px }
+.say { display: flex; gap: 12px; align-items: flex-start; margin-top: 26px }
+.say svg { width: 38px; height: 38px; flex: none }
+.say b { font-family: var(--head); font-size: 16px; font-weight: 700; display: block }
+.say p { font-size: 13px; color: var(--ink2); margin-top: 3px }
+.say p b { display: inline; font-family: var(--body); font-size: inherit; color: var(--ink); font-weight: 800 }
+.track { position: relative; height: 7px; border-radius: 99px; background: var(--track) }
+.track > i { display: block; height: 100%; border-radius: 99px; background: var(--ok) }
+.track > i.w { background: var(--warn) }
+.track > s { position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 3px; background: var(--ink); opacity: .7 }
+.one { margin-top: 16px }
+.one p { font-size: 12px; color: var(--ink2); margin-top: 7px }
+.sec { font-family: var(--head); font-size: 15px; font-weight: 700; margin-top: 28px }
+.ln { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 0; border-top: 1px solid var(--line) }
+.ln:first-of-type { border-top: 0 }
+.ln b { font-size: 14px; font-weight: 800 }
+.ln span.r { font-size: 12.5px; font-weight: 700; color: var(--ink2); text-align: right }
+.chip { font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 99px; background: var(--warn-soft); color: var(--warn-ink); white-space: nowrap }
+.w { color: var(--warn-ink) }
+.soft { color: var(--ink2) }
+.more { display: block; font-size: 13px; font-weight: 800; color: var(--pri); margin-top: 6px }
+.foot { font-size: 13px; color: var(--ink2); margin-top: 20px }
+.foot b { color: var(--ink); font-weight: 800 }
+.nav { position: absolute; inset: auto 0 0 0; height: 66px; background: var(--navbg); display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 10.5px; font-weight: 700; color: var(--ink2); border-radius: 22px 22px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,.06) }
+.nav b { color: var(--ink) }
+.nav i { display: block; width: 20px; height: 20px; border-radius: 8px; margin: 0 auto 2px; background: currentColor; opacity: .22 }
+.nav b i { opacity: .9; background: var(--pri) }
+.fab { width: 48px; height: 48px; border-radius: 99px; background: var(--fab); color: var(--fabink); font-size: 26px; font-weight: 700; display: grid; place-items: center; margin: -26px auto 0; box-shadow: 0 8px 16px rgba(0,0,0,.2) }
+/* M3 */
+.card { background: var(--card); border-radius: 22px; padding: 14px 16px; box-shadow: var(--shadow); margin-top: 14px }
+.card .l { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 8px }
+.card .l span:last-child { color: var(--ink2) }
+.tap { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.tap b { display: block; font-size: 14px; font-weight: 800 }
+.tap p { font-size: 12.5px; color: var(--ink2); margin-top: 2px }
+.tap .go { font-size: 20px; color: var(--pri); font-weight: 800 }
+.back { font-size: 13px; font-weight: 800; color: var(--pri) }
+.it { padding: 11px 0 }
+.it + .it { border-top: 1px solid var(--line) }
+.it .l1 { display: flex; align-items: center; gap: 8px; margin-bottom: 7px }
+.it .l1 b { flex: 1; font-size: 13.5px; font-weight: 800 }
+.it .pc { font-size: 12.5px; font-weight: 800; color: var(--ink2) }
+.it .l2 { font-size: 12px; color: var(--ink2); margin-top: 6px }
+.it .l2 b { color: var(--ink); font-weight: 800 }
+.track > i.o { background: repeating-linear-gradient(135deg, var(--over-a) 0 5px, var(--over-b) 5px 10px) }
+</style>
+
+<div class="wrap">
+  <h1>Resumen en calma</h1>
+  <p class="lead">La versión amigable, con menos cosas a la vez: menos barras, menos tarjetas y menos cifras en la primera vista. Lo demás aparece cuando lo pides.</p>
+
+  <div class="top">
+    <section class="panel">
+      <h2>Cómo se baja la densidad</h2>
+      <ul>
+        <li>Un número grande, <b>lo que tienes este mes</b>, y una sola frase que dice cómo vas.</li>
+        <li><b>Máximo una barra</b> en la primera vista; el resto se dice con palabras.</li>
+        <li>Sin tarjetas apiladas: se separa con espacio y líneas finas.</li>
+        <li>El detalle por categoría queda a un toque, no desaparece.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Qué queda a la vista</h2>
+      <table class="cmp">
+        <thead><tr><th>Versión</th><th>Barras</th><th>Tarjetas</th></tr></thead>
+        <tbody>
+          <tr><td>Anterior (Arena)</td><td>7</td><td>3</td></tr>
+          <tr><td>M1 · Una frase</td><td>1</td><td>0</td></tr>
+          <tr><td>M2 · Sin barras</td><td>0</td><td>0</td></tr>
+          <tr><td>M3 · Detalle al tocar</td><td>1</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <div class="sel" role="group" aria-label="Estilo de color">
+    <span>Ver en:</span>
+    <button type="button" data-style="p2" aria-pressed="true">Arena</button>
+    <button type="button" data-style="p1" aria-pressed="false">Brisa</button>
+    <button type="button" data-style="p3" aria-pressed="false">Atardecer</button>
+  </div>
+
+  <div class="grid">
+
+    <!-- M1 -->
+    <div class="col">
+      <div class="ph"><div class="scr p2" data-ph>
+        <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Noviembre ▾</span></div>
+
+        <section class="hero">
+          <p class="lab">Lo que tienes este mes</p>
+          <p class="num t"><small>S/</small>1,750</p>
+          <p class="sub t">Ingresaste 4,200 y gastaste 2,450.</p>
+        </section>
+
+        <section class="say">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--warn-soft)"/><circle cx="14" cy="17" r="2.2" fill="var(--warn-ink)"/><circle cx="26" cy="17" r="2.2" fill="var(--warn-ink)"/><path d="M13 26 Q20 29 27 26" fill="none" stroke="var(--warn-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <div><b>Vas un poco rápido este mes</b><p>Usaste el <b class="t">80 %</b> de tu presupuesto y va el 60 % del mes. Te quedan <b class="t">S/ 620</b>, unos <b class="t">S/ 52 al día</b>.</p></div>
+        </section>
+
+        <div class="one"><div class="track"><i class="w" style="width:80%"></i><s style="left:60%"></s></div><p>La marca es hoy.</p></div>
+
+        <p class="sec">Ojo con estas</p>
+        <div style="margin-top:6px">
+          <div class="ln"><b>Ocio</b><span class="chip">Pasaste S/ 30</span></div>
+          <div class="ln"><b>Vivienda</b><span class="chip">Llegó al tope</span></div>
+          <div class="ln"><b>Comida</b><span class="chip">Va en 80 %</span></div>
+        </div>
+        <a class="more">Ver todas las categorías ›</a>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">M1 · Una frase</span>
+        <h2>Una barra y tres avisos</h2>
+        <p>Todo en una columna sin tarjetas. Una frase dice cómo vas, una sola barra lo muestra y tres avisos con palabras dicen qué cuidar.</p>
+        <dl>
+          <dt>Se quita</dt><dd>Seis barras, las tarjetas, los porcentajes por categoría y el grupo «Aún tienes margen» (queda en el detalle).</dd>
+          <dt>Se mantiene</dt><dd>Balance, ritmo, % de presupuesto, margen diario total y qué categorías cuidar.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- M2 -->
+    <div class="col">
+      <div class="ph"><div class="scr p2" data-ph>
+        <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Noviembre ▾</span></div>
+
+        <section class="hero">
+          <p class="lab">Lo que tienes este mes</p>
+          <p class="num t"><small>S/</small>1,750</p>
+          <p class="sub t">Te quedan S/ 620 para 12 días.</p>
+        </section>
+
+        <section class="say">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--warn-soft)"/><circle cx="14" cy="17" r="2.2" fill="var(--warn-ink)"/><circle cx="26" cy="17" r="2.2" fill="var(--warn-ink)"/><path d="M13 26 Q20 29 27 26" fill="none" stroke="var(--warn-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <div><b>Vas un poco rápido</b><p>Usaste el <b class="t">80 %</b> de tu presupuesto y el mes va en 60 %.</p></div>
+        </section>
+
+        <p class="sec">Tus categorías</p>
+        <div style="margin-top:6px">
+          <div class="ln"><b>Ocio</b><span class="r w t">▲ 112 % · pasaste</span></div>
+          <div class="ln"><b>Vivienda</b><span class="r w t">! 100 % · en el tope</span></div>
+          <div class="ln"><b>Comida</b><span class="r w t">! 80 % · cuidado</span></div>
+          <div class="ln"><b class="soft" style="font-weight:700">Transporte</b><span class="r t">63 %</span></div>
+          <div class="ln"><b class="soft" style="font-weight:700">Salud</b><span class="r t">40 %</span></div>
+        </div>
+        <p class="foot t">Gastas <b>S/ 52 al día</b> como máximo si quieres llegar a fin de mes.</p>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">M2 · Sin barras</span>
+        <h2>Solo palabras y porcentajes</h2>
+        <p>La más limpia: ninguna barra. Los porcentajes y las palabras bastan, y lo importante se destaca con color y peso de letra.</p>
+        <dl>
+          <dt>Se quita</dt><dd>Todas las barras, las tarjetas y los montos por categoría.</dd>
+          <dt>Ojo</dt><dd>Sin barras se pierde la marca del mes; el ritmo queda solo en la frase. Los números pasan a ser lo que se compara.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- M3 inicio -->
+    <div class="col">
+      <div class="ph"><div class="scr p2" data-ph>
+        <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Noviembre ▾</span></div>
+
+        <section class="hero">
+          <p class="lab">Lo que tienes este mes</p>
+          <p class="num t"><small>S/</small>1,750</p>
+          <p class="sub t">Ingresaste 4,200 y gastaste 2,450.</p>
+        </section>
+
+        <div class="card">
+          <div class="l"><span>Presupuesto usado</span><span class="t">80 %</span></div>
+          <div class="track"><i class="w" style="width:80%"></i><s style="left:60%"></s></div>
+          <p class="soft" style="font-size:12.5px;margin-top:9px">Vas un poco rápido: el mes va en 60 %. Te quedan <b style="color:var(--ink)" class="t">S/ 620</b>.</p>
+        </div>
+
+        <div class="card tap">
+          <div><b>3 categorías piden ojo</b><p>Ocio · Vivienda · Comida</p></div>
+          <span class="go">›</span>
+        </div>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">M3 · Inicio</span>
+        <h2>Detalle al tocar (inicio)</h2>
+        <p>Tres cosas: cuánto tienes, cómo vas con el presupuesto y un aviso tocable. Cabe sin scroll y deja la pantalla casi vacía.</p>
+        <dl>
+          <dt>Se quita</dt><dd>Todo el detalle por categoría de la primera vista.</dd>
+          <dt>Se mantiene</dt><dd>Balance, % de presupuesto y qué categorías cuidar, con un toque para ver más.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- M3 detalle -->
+    <div class="col">
+      <div class="ph"><div class="scr p2" data-ph>
+        <div class="row sp"><span class="back">‹ Resumen</span><span class="pill">Noviembre ▾</span></div>
+        <p class="hi" style="margin-top:20px;font-size:21px">Tus categorías</p>
+        <p class="soft" style="font-size:12.5px;margin-top:3px">Hoy es día 18 de 30. La marca negra es hoy.</p>
+
+        <div style="margin-top:10px">
+          <div class="it"><div class="l1"><b>Ocio</b><span class="chip">Pasaste S/ 30</span><span class="pc t">112 %</span></div><div class="track"><i class="o" style="width:100%"></i><s style="left:60%"></s></div><p class="l2 t"><b>S/ 280</b> de 250</p></div>
+          <div class="it"><div class="l1"><b>Vivienda</b><span class="chip">Llegó al tope</span><span class="pc t">100 %</span></div><div class="track"><i class="w" style="width:100%"></i><s style="left:60%"></s></div><p class="l2 t"><b>S/ 900</b> de 900</p></div>
+          <div class="it"><div class="l1"><b>Comida</b><span class="chip">Va en 80 %</span><span class="pc t">80 %</span></div><div class="track"><i class="w" style="width:80%"></i><s style="left:60%"></s></div><p class="l2 t">Quedan <b>S/ 160</b> · unos <b>S/ 13 al día</b></p></div>
+          <div class="it"><div class="l1"><b>Transporte</b><span class="pc t">63 %</span></div><div class="track"><i style="width:63%"></i><s style="left:60%"></s></div><p class="l2 t">Quedan <b>S/ 220</b> · unos <b>S/ 18 al día</b></p></div>
+          <div class="it"><div class="l1"><b>Salud</b><span class="pc t">40 %</span></div><div class="track"><i style="width:40%"></i><s style="left:60%"></s></div><p class="l2 t">Quedan <b>S/ 240</b> · unos <b>S/ 20 al día</b></p></div>
+        </div>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">M3 · Detalle</span>
+        <h2>Detalle al tocar (la lista)</h2>
+        <p>Aquí vive lo que antes llenaba el inicio: barras, montos y margen diario de cada categoría. Se ve solo cuando alguien la abre.</p>
+        <dl>
+          <dt>Por qué sirve</dt><dd>La densidad no desaparece, se mueve a una pantalla propia donde sí se espera ver detalle.</dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="panel reco">
+    <h2>Recomendación</h2>
+    <p>La <b>M1</b> es el mejor punto medio: se siente tranquila, conserva la barra que explica el ritmo y dice con palabras qué cuidar. Si el toque extra no te molesta, la <b>M3</b> es la más limpia al abrir la app, y su detalle se puede reutilizar como la pantalla a la que lleva «Ver todas las categorías» de la M1.</p>
+    <p>La M2 conviene si prefieres no tener ningún gráfico, aunque se pierde la referencia visual del mes.</p>
+  </section>
+</div>
+
+<script>
+  // Selector de estilo: cambia los colores de todos los celulares a la vez
+  var botones = document.querySelectorAll('.sel button');
+  var fones = document.querySelectorAll('[data-ph]');
+  botones.forEach(function (b) {
+    b.addEventListener('click', function () {
+      botones.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      fones.forEach(function (f) { f.classList.remove('p1', 'p2', 'p3'); f.classList.add(b.dataset.style); });
+    });
+  });
+</script>
