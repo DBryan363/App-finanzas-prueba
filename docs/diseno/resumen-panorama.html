@@ -1,0 +1,306 @@
+<title>Mis Finanzas · Panorama del mes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap">
+<style>
+/* Layout: las preguntas que responde el Resumen arriba; luego tres maneras de contestarlas todas en la primera vista */
+:root {
+  --bg: #F6F3EE; --fg: #2C3A4B; --muted: #5F6E7F; --line: #E3DDD2; --panel: #FFFFFF; --gold: #8A6A22; --sel: #2C3A4B; --selink: #FFFFFF;
+  --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #131B2B; --fg: #E8EEF7; --muted: #A5B2C6; --line: #2A3750; --panel: #1B2638; --gold: #E1C27C; --sel: #E8EEF7; --selink: #131B2B; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #131B2B; --fg: #E8EEF7; --muted: #A5B2C6; --line: #2A3750; --panel: #1B2638; --gold: #E1C27C; --sel: #E8EEF7; --selink: #131B2B; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px }
+.wrap { max-width: 1120px; margin: 0 auto }
+h1 { font-size: clamp(25px, 4vw, 34px); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; font-weight: 800 }
+h2 { font-size: 20px; margin: 0 0 4px; text-wrap: balance; font-weight: 800 }
+.lead { color: var(--muted); max-width: 68ch; margin: 0 0 22px }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 10px }
+.panel ul { margin: 0; padding-left: 18px; color: var(--muted) }
+.panel li { margin: 4px 0 }
+.panel b { color: var(--fg) }
+.top { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; align-items: start }
+.q { list-style: none; padding: 0 !important; display: grid; gap: 8px }
+.q li { margin: 0 !important; display: flex; gap: 10px; align-items: baseline }
+.q li span { font-size: 11px; font-weight: 800; color: var(--gold); width: 18px; flex: none }
+.q li b { display: block }
+.q li small { color: var(--muted); font-size: 13px }
+.sel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 30px }
+.sel span { font-size: 13px; color: var(--muted); margin-right: 4px }
+.sel button { font: inherit; font-size: 13px; font-weight: 700; padding: 7px 15px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer }
+.sel button[aria-pressed="true"] { background: var(--sel); color: var(--selink); border-color: var(--sel) }
+.sel button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 28px; align-items: start }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: center }
+.col .txt { width: 100%; max-width: 340px }
+.tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold) }
+.txt p { margin: 2px 0 8px; color: var(--muted); font-size: 14px }
+.txt dl { margin: 0; font-size: 13px; color: var(--muted) }
+.txt dt { font-weight: 800; color: var(--fg); margin-top: 8px }
+.txt dd { margin: 2px 0 0 }
+.reco { margin-top: 40px }
+.reco p { margin: 6px 0 0; color: var(--muted); max-width: 72ch }
+
+/* ---------- Celular: tokens por estilo ---------- */
+.ph { width: 300px; max-width: 100%; border-radius: 38px; background: #14161c; padding: 9px; box-shadow: 0 16px 36px rgba(30,40,60,.22) }
+.scr { background: var(--bg); color: var(--ink); border-radius: 30px; overflow: hidden; position: relative; padding: 18px 16px 84px; min-height: 700px; font-family: var(--body); font-size: 13px; line-height: 1.38 }
+.scr * { margin: 0 }
+.p1 { --bg: #F3F8FC; --card: #FFFFFF; --ink: #1E3550; --ink2: #566B82; --line: #DDE7F1; --pri: #3B73A8; --hero1: #DCEAF8; --hero2: #EEF5FB; --warn: #E39A5C; --warn-ink: #9A5420; --warn-soft: #FCEBDD; --ok: #5B8FC0; --ok-soft: #E3EEF8; --track: #E3ECF5; --c3: #8FB4D8; --c4: #C9A55A; --head: 'Nunito', sans-serif; --body: 'Nunito', sans-serif; --navbg: rgba(255,255,255,.95); --fab: #3B73A8; --fabink: #fff; --shadow: 0 4px 14px rgba(59,115,168,.12) }
+.p2 { --bg: #FBF5EC; --card: #FFFDF8; --ink: #3A2E2A; --ink2: #7A6A60; --line: #EADFCD; --pri: #2F6F8F; --hero1: #FBDDBB; --hero2: #FFF1DE; --warn: #E07A5F; --warn-ink: #A8452D; --warn-soft: #FBE3DB; --ok: #4A8DB5; --ok-soft: #E1EEF4; --track: #F0E6D6; --c3: #8DB7CF; --c4: #D9A441; --head: 'Fredoka', sans-serif; --body: 'Nunito', sans-serif; --navbg: rgba(255,253,248,.96); --fab: #E07A5F; --fabink: #fff; --shadow: 0 4px 14px rgba(160,110,60,.14) }
+.p3 { --bg: #162036; --card: #1F2D4A; --ink: #EEF3FB; --ink2: #A9B7CE; --line: #2D3E61; --pri: #8DBBEA; --hero1: #2D4577; --hero2: #22345A; --warn: #F2A365; --warn-ink: #FFC9A0; --warn-soft: rgba(242,163,101,.16); --ok: #7FB0E3; --ok-soft: rgba(127,176,227,.16); --track: #2D3E61; --c3: #5C86B8; --c4: #D9B96E; --head: 'Quicksand', sans-serif; --body: 'Nunito', sans-serif; --navbg: rgba(31,45,74,.96); --fab: #F2A365; --fabink: #162036; --shadow: 0 4px 14px rgba(0,0,0,.25) }
+.t { font-variant-numeric: tabular-nums }
+.row { display: flex; align-items: center; gap: 8px }
+.sp { justify-content: space-between }
+.hi { font-family: var(--head); font-size: 16px; font-weight: 700 }
+.pill { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px; background: var(--card); color: var(--ink2); box-shadow: var(--shadow) }
+.soft { color: var(--ink2) }
+.hero { margin-top: 18px }
+.hero .lab { font-size: 12.5px; font-weight: 700; color: var(--ink2) }
+.hero .num { font-family: var(--head); font-size: 44px; font-weight: 700; line-height: 1.05; letter-spacing: -.015em; margin-top: 2px }
+.hero .num small { font-size: 18px; font-weight: 600; margin-right: 5px; color: var(--ink2) }
+.hero .sub { font-size: 12.5px; color: var(--ink2); margin-top: 3px }
+.hero .sub b { color: var(--ink); font-weight: 800 }
+.face { width: 34px; height: 34px; flex: none }
+.track { position: relative; height: 7px; border-radius: 99px; background: var(--track) }
+.track > i { display: block; height: 100%; border-radius: 99px; background: var(--ok) }
+.track > i.w { background: var(--warn) }
+.track > s { position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 3px; background: var(--ink); opacity: .7 }
+.stk { display: flex; gap: 3px; height: 10px }
+.stk i { display: block; border-radius: 99px }
+.leg { display: flex; flex-wrap: wrap; gap: 3px 11px; margin-top: 7px; font-size: 11.5px; color: var(--ink2) }
+.leg span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 99px; background: var(--c); margin-right: 5px }
+.chip { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: var(--warn-soft); color: var(--warn-ink); white-space: nowrap }
+.link { font-size: 12.5px; font-weight: 800; color: var(--pri) }
+.mv { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 }
+.mv + .mv { border-top: 1px solid var(--line) }
+.mv b { font-size: 13px; font-weight: 800; display: block }
+.mv span { font-size: 11.5px; color: var(--ink2) }
+.mv .m { font-weight: 800; color: var(--warn-ink); font-size: 13px }
+.nav { position: absolute; inset: auto 0 0 0; height: 66px; background: var(--navbg); display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 10.5px; font-weight: 700; color: var(--ink2); border-radius: 22px 22px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,.06) }
+.nav b { color: var(--ink) }
+.nav i { display: block; width: 20px; height: 20px; border-radius: 8px; margin: 0 auto 2px; background: currentColor; opacity: .22 }
+.nav b i { opacity: .9; background: var(--pri) }
+.fab { width: 48px; height: 48px; border-radius: 99px; background: var(--fab); color: var(--fabink); font-size: 26px; font-weight: 700; display: grid; place-items: center; margin: -26px auto 0; box-shadow: 0 8px 16px rgba(0,0,0,.2) }
+
+/* N1: preguntas */
+.blk { padding: 13px 0 }
+.blk + .blk { border-top: 1px solid var(--line) }
+.qh { font-size: 11.5px; font-weight: 800; color: var(--pri); margin-bottom: 5px }
+.ans { font-size: 13px }
+.ans b { font-weight: 800 }
+.ans.big { font-family: var(--head); font-size: 15px; font-weight: 700 }
+.ans.big + p { margin-top: 2px; font-size: 12.5px; color: var(--ink2) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+
+/* N2: mosaicos */
+.bal { background: linear-gradient(145deg, var(--hero1), var(--hero2)); border-radius: 26px; padding: 15px 17px 16px; margin-top: 12px }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px }
+.tile { background: var(--card); border-radius: 20px; padding: 11px 13px; box-shadow: var(--shadow) }
+.tile .k { font-size: 11.5px; font-weight: 700; color: var(--ink2) }
+.tile .v { font-family: var(--head); font-size: 25px; font-weight: 700; line-height: 1.15; margin-top: 1px }
+.tile .d { font-size: 11.5px; color: var(--ink2); margin-top: 1px }
+.tile.warn { background: var(--warn-soft) }
+.tile.warn .v { color: var(--warn-ink) }
+.tile.ok { background: var(--ok-soft) }
+.box { background: var(--card); border-radius: 20px; padding: 12px 14px; margin-top: 9px; box-shadow: var(--shadow) }
+.box .h { font-family: var(--head); font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: baseline }
+.box .h small { font-family: var(--body); font-size: 11.5px; font-weight: 700; color: var(--pri) }
+
+/* N3: en palabras */
+.says { margin-top: 16px; display: grid; gap: 11px }
+.say { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 13px }
+.say .ic { width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: var(--ok-soft); color: var(--pri) }
+.say .ic.w { background: var(--warn-soft); color: var(--warn-ink) }
+.say b { font-weight: 800 }
+.say mark { background: none; color: var(--warn-ink); font-weight: 800 }
+</style>
+
+<div class="wrap">
+  <h1>Panorama del mes</h1>
+  <p class="lead">Si el Resumen minimalista se queda corto, esta es la forma de ver todo a la entrada sin que se sienta cargado: cada bloque responde una pregunta concreta, con una cifra y una frase.</p>
+
+  <div class="top">
+    <section class="panel">
+      <h2>Las preguntas que responde</h2>
+      <ol class="q">
+        <li><span>1</span><div><b>¿Cuánto tengo?</b><small>Balance, lo que ingresó y lo que gastó.</small></div></li>
+        <li><span>2</span><div><b>¿Voy bien con mi presupuesto?</b><small>Porcentaje usado frente al mes y un gesto que lo resume.</small></div></li>
+        <li><span>3</span><div><b>¿Qué debo cuidar?</b><small>Las categorías que ya llegaron o pasaron su tope.</small></div></li>
+        <li><span>4</span><div><b>¿Cuánto puedo gastar?</b><small>Lo que queda y cuánto por día.</small></div></li>
+        <li><span>5</span><div><b>¿En qué se va mi dinero?</b><small>Las categorías con más peso en el gasto.</small></div></li>
+        <li><span>6</span><div><b>¿Voy a llegar a mi meta?</b><small>Avance de la meta de ahorro.</small></div></li>
+      </ol>
+    </section>
+    <section class="panel">
+      <h2>Qué cambia respecto a lo anterior</h2>
+      <ul>
+        <li>Vuelven la <b>meta de ahorro</b>, «<b>en qué se va</b>» y la comparación con el mes pasado, que las versiones minimalistas habían dejado fuera.</li>
+        <li>Cada respuesta ocupa una sola idea: una cifra o una frase, nunca una tabla.</li>
+        <li>Solo hay <b>una o dos barras</b>; el resto va en palabras y mosaicos.</li>
+        <li>Sigue el tono amigable y los avisos con palabra e icono, no solo color.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="sel" role="group" aria-label="Estilo de color">
+    <span>Ver en:</span>
+    <button type="button" data-style="p2" aria-pressed="true">Arena</button>
+    <button type="button" data-style="p1" aria-pressed="false">Brisa</button>
+    <button type="button" data-style="p3" aria-pressed="false">Atardecer</button>
+  </div>
+
+  <div class="grid">
+
+    <!-- N1 -->
+    <div class="col">
+      <div class="ph"><div class="scr p2" data-ph>
+        <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Noviembre ▾</span></div>
+
+        <div style="margin-top:8px">
+          <div class="blk">
+            <p class="qh">¿Cuánto tengo?</p>
+            <p class="t" style="font-family:var(--head);font-size:36px;font-weight:700;line-height:1.05"><small style="font-size:16px;color:var(--ink2);margin-right:4px">S/</small>1,750</p>
+            <p class="soft t" style="font-size:12.5px;margin-top:3px">Ingresaste 4,200 y gastaste 2,450, un <b style="color:var(--ink)">8 % menos</b> que en octubre.</p>
+          </div>
+          <div class="blk">
+            <p class="qh">¿Voy bien con mi presupuesto?</p>
+            <div class="row" style="align-items:flex-start;gap:10px">
+              <svg class="face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--warn-soft)"/><circle cx="14" cy="17" r="2.2" fill="var(--warn-ink)"/><circle cx="26" cy="17" r="2.2" fill="var(--warn-ink)"/><path d="M13 26 Q20 29 27 26" fill="none" stroke="var(--warn-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <div style="flex:1"><p class="ans big">Un poco rápido</p><p class="t">Usaste el 80 % y va el 60 % del mes.</p></div>
+            </div>
+            <div class="track" style="margin-top:9px"><i class="w" style="width:80%"></i><s style="left:60%"></s></div>
+          </div>
+          <div class="blk">
+            <p class="qh">¿Qué debo cuidar?</p>
+            <div class="chips"><span class="chip">▲ Ocio · pasaste S/ 30</span><span class="chip">! Vivienda · tope</span><span class="chip">! Comida · 80 %</span></div>
+          </div>
+          <div class="blk">
+            <p class="qh">¿Cuánto puedo gastar?</p>
+            <p class="ans t">Te quedan <b>S/ 620</b>: unos <b>S/ 52 al día</b> por 12 días.</p>
+          </div>
+          <div class="blk">
+            <p class="qh">¿En qué se va mi dinero?</p>
+            <div class="stk"><i style="width:37%;background:var(--pri)"></i><i style="width:26%;background:var(--warn)"></i><i style="width:15%;background:var(--c3)"></i><i style="width:22%;background:var(--c4)"></i></div>
+            <div class="leg"><span style="--c:var(--pri)">Vivienda 37 %</span><span style="--c:var(--warn)">Comida 26 %</span><span style="--c:var(--c3)">Transporte 15 %</span></div>
+          </div>
+          <div class="blk">
+            <p class="qh">¿Voy a llegar a mi meta?</p>
+            <p class="ans t">Llevas <b>88 %</b> de tu meta de S/ 2,000. Te faltan S/ 250.</p>
+          </div>
+        </div>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">N1 · Preguntas</span>
+        <h2>Cada bloque, una pregunta</h2>
+        <p>Una pregunta corta encima de cada respuesta. No hace falta aprender el diseño: la pantalla se lee de arriba hacia abajo como una conversación.</p>
+        <dl>
+          <dt>Responde</dt><dd>Las seis preguntas, en ese orden.</dd>
+          <dt>Ojo</dt><dd>Es la más completa y también la más larga: pide un poco de scroll.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- N2 -->
+    <div class="col">
+      <div class="ph"><div class="scr p2" data-ph>
+        <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Noviembre ▾</span></div>
+
+        <section class="bal">
+          <p class="soft" style="font-size:12.5px;font-weight:700">Lo que tienes este mes</p>
+          <p class="t" style="font-family:var(--head);font-size:42px;font-weight:700;line-height:1.05;margin-top:2px"><small style="font-size:18px;color:var(--ink2);margin-right:5px">S/</small>1,750</p>
+          <p class="soft t" style="font-size:12.5px;margin-top:4px">Ingresaste 4,200 · Gastaste 2,450 <b style="color:var(--ink)">(8 % menos que octubre)</b></p>
+        </section>
+
+        <div class="tiles">
+          <div class="tile warn"><p class="k">Presupuesto</p><p class="v t">80 %</p><p class="d">Un poco rápido · mes 60 %</p></div>
+          <div class="tile"><p class="k">Por día</p><p class="v t">S/ 52</p><p class="d">Quedan S/ 620 · 12 días</p></div>
+          <div class="tile warn"><p class="k">Ojo con</p><p class="v">3</p><p class="d">Ocio · Vivienda · Comida</p></div>
+          <div class="tile ok"><p class="k">Meta de ahorro</p><p class="v t">88 %</p><p class="d">Te faltan S/ 250</p></div>
+        </div>
+
+        <div class="box">
+          <p class="h">¿En qué se va?<small>Ver todo ›</small></p>
+          <div class="stk"><i style="width:37%;background:var(--pri)"></i><i style="width:26%;background:var(--warn)"></i><i style="width:15%;background:var(--c3)"></i><i style="width:22%;background:var(--c4)"></i></div>
+          <div class="leg"><span style="--c:var(--pri)">Vivienda 37 %</span><span style="--c:var(--warn)">Comida 26 %</span><span style="--c:var(--c3)">Transporte 15 %</span></div>
+        </div>
+
+        <div class="box">
+          <p class="h">Lo último<small>Ver todos ›</small></p>
+          <div class="mv"><div><b>Supermercado</b><span>Hoy</span></div><span class="m t">− S/ 86.40</span></div>
+          <div class="mv"><div><b>Taxi</b><span>Ayer</span></div><span class="m t">− S/ 18.00</span></div>
+        </div>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">N2 · Mosaicos</span>
+        <h2>Todo en cuatro fichas</h2>
+        <p>Una ficha por tema, con un número y media línea. Se ve todo de golpe sin leer párrafos.</p>
+        <dl>
+          <dt>Responde</dt><dd>Las seis preguntas. Las fichas de cuidado salen en color cálido y las que van bien en azul.</dd>
+          <dt>Ventaja</dt><dd>Cabe casi todo en una pantalla y cada ficha se puede tocar para ir a su detalle.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- N3 -->
+    <div class="col">
+      <div class="ph"><div class="scr p2" data-ph>
+        <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Noviembre ▾</span></div>
+
+        <section class="hero">
+          <p class="lab">Lo que tienes este mes</p>
+          <p class="num t"><small>S/</small>1,750</p>
+        </section>
+
+        <div class="says">
+          <div class="say"><span class="ic">✓</span><p class="t">Ingresaste <b>S/ 4,200</b> y gastaste <b>S/ 2,450</b>, un 8 % menos que en octubre.</p></div>
+          <div class="say"><span class="ic w">!</span><p class="t">Vas <mark>un poco rápido</mark>: usaste el 80 % del presupuesto y va el 60 % del mes.</p></div>
+          <div class="say"><span class="ic w">!</span><p>Ojo con <mark>Ocio</mark> (pasaste S/ 30), <mark>Vivienda</mark> (en el tope) y <mark>Comida</mark> (80 %).</p></div>
+          <div class="say"><span class="ic">→</span><p class="t">Puedes gastar unos <b>S/ 52 al día</b> y llegar bien a fin de mes.</p></div>
+          <div class="say"><span class="ic">★</span><p class="t">Te faltan <b>S/ 250</b> para tu meta de ahorro (vas en 88 %).</p></div>
+        </div>
+
+        <div style="margin-top:20px">
+          <p class="hi" style="font-size:14px;margin-bottom:8px">¿En qué se va?</p>
+          <div class="stk"><i style="width:37%;background:var(--pri)"></i><i style="width:26%;background:var(--warn)"></i><i style="width:15%;background:var(--c3)"></i><i style="width:22%;background:var(--c4)"></i></div>
+          <div class="leg"><span style="--c:var(--pri)">Vivienda</span><span style="--c:var(--warn)">Comida</span><span style="--c:var(--c3)">Transporte</span><span style="--c:var(--c4)">Otras</span></div>
+        </div>
+        <p class="link" style="margin-top:14px">Ver el detalle por categoría ›</p>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">N3 · En palabras</span>
+        <h2>Tu mes contado en cinco frases</h2>
+        <p>Como si alguien te lo explicara: cada frase responde una pregunta y destaca en color lo que importa.</p>
+        <dl>
+          <dt>Responde</dt><dd>Las seis preguntas con solo texto y una barra de colores.</dd>
+          <dt>Ventaja</dt><dd>La más fácil de leer para quien no maneja cifras. Para quien quiere gráficos, es la que menos tiene.</dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="panel reco">
+    <h2>Recomendación</h2>
+    <p>La <b>N2 (mosaicos)</b> es la que mejor cumple «ver todo al entrar» sin sentirse cargada: cuatro fichas, un solo gráfico, lo último y todo cabe en una pantalla. La N3 es la más relajada de leer, y la N1 la más completa si aceptas hacer scroll.</p>
+    <p>Se puede combinar: las fichas de la N2 con una frase de ritmo de la N3 sobre ellas. Nada se pierde: el detalle por categoría sigue a un toque, como en la M3.</p>
+  </section>
+</div>
+
+<script>
+  // Selector de estilo: cambia los colores de todos los celulares a la vez
+  var botones = document.querySelectorAll('.sel button');
+  var fones = document.querySelectorAll('[data-ph]');
+  botones.forEach(function (b) {
+    b.addEventListener('click', function () {
+      botones.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      fones.forEach(function (f) { f.classList.remove('p1', 'p2', 'p3'); f.classList.add(b.dataset.style); });
+    });
+  });
+</script>
