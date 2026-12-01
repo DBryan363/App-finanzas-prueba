@@ -1,0 +1,215 @@
+<title>Mis Finanzas · Versión amigable</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap">
+<style>
+/* Layout: tono de voz y tipografías arriba; luego el mismo Resumen en tres estilos amigables, lado a lado */
+:root {
+  --bg: #F6F3EE; --fg: #2C3A4B; --muted: #5F6E7F; --line: #E3DDD2; --panel: #FFFFFF; --gold: #8A6A22;
+  --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #131B2B; --fg: #E8EEF7; --muted: #A5B2C6; --line: #2A3750; --panel: #1B2638; --gold: #E1C27C; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #131B2B; --fg: #E8EEF7; --muted: #A5B2C6; --line: #2A3750; --panel: #1B2638; --gold: #E1C27C; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px }
+.wrap { max-width: 1120px; margin: 0 auto }
+h1 { font-size: clamp(25px, 4vw, 34px); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; font-weight: 800 }
+h2 { font-size: 20px; margin: 0 0 4px; text-wrap: balance; font-weight: 800 }
+.lead { color: var(--muted); max-width: 66ch; margin: 0 0 26px }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 10px }
+.top { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 44px; align-items: start }
+table { border-collapse: collapse; width: 100%; font-size: 14px }
+th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0 8px 6px 0 }
+td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); vertical-align: top }
+td:first-child { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent) }
+td:last-child { font-weight: 700 }
+.fonts { display: grid; gap: 12px }
+.fonts div { border-top: 1px solid var(--line); padding-top: 10px }
+.fonts div:first-child { border-top: 0; padding-top: 0 }
+.fonts .n { font-size: 26px; line-height: 1.1; font-weight: 700 }
+.fonts small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 28px; align-items: start }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: center }
+.col .txt { width: 100%; max-width: 340px }
+.tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold) }
+.txt p { margin: 2px 0 8px; color: var(--muted); font-size: 14px }
+.txt dl { margin: 0; font-size: 13px; color: var(--muted) }
+.txt dt { font-weight: 800; color: var(--fg); margin-top: 8px }
+.txt dd { margin: 2px 0 0 }
+.reco { margin-top: 40px }
+.reco p { margin: 6px 0 0; color: var(--muted); max-width: 72ch }
+.sw { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: 6px }
+.sw i { width: 14px; height: 14px; border-radius: 99px; display: inline-block; border: 1px solid rgba(0,0,0,.12) }
+
+/* ---------- Celular: cada estilo define sus tokens ---------- */
+.ph { width: 300px; max-width: 100%; border-radius: 38px; background: #14161c; padding: 9px; box-shadow: 0 16px 36px rgba(30,40,60,.22) }
+.scr { background: var(--bg); color: var(--ink); border-radius: 30px; overflow: hidden; position: relative; padding: 18px 14px 80px; min-height: 700px; font-family: var(--body); font-size: 13px; line-height: 1.35 }
+.scr * { margin: 0 }
+.p1 { --bg: #F3F8FC; --card: #FFFFFF; --ink: #1E3550; --ink2: #566B82; --line: #E1EAF3; --pri: #3B73A8; --hero1: #DCEAF8; --hero2: #EEF5FB; --warn: #E39A5C; --warn-ink: #9A5420; --warn-soft: #FCEBDD; --over-a: #B9602F; --over-b: #E39A5C; --ok: #5B8FC0; --track: #E3ECF5; --head: 'Nunito', sans-serif; --body: 'Nunito', sans-serif; --navbg: rgba(255,255,255,.95); --fab: #3B73A8; --fabink: #fff; --shadow: 0 4px 14px rgba(59,115,168,.12) }
+.p2 { --bg: #FBF5EC; --card: #FFFDF8; --ink: #3A2E2A; --ink2: #7A6A60; --line: #EFE4D4; --pri: #2F6F8F; --hero1: #FBDDBB; --hero2: #FFF1DE; --warn: #E07A5F; --warn-ink: #A8452D; --warn-soft: #FBE3DB; --over-a: #B2442C; --over-b: #E07A5F; --ok: #4A8DB5; --track: #F0E6D6; --head: 'Fredoka', sans-serif; --body: 'Nunito', sans-serif; --navbg: rgba(255,253,248,.96); --fab: #E07A5F; --fabink: #fff; --shadow: 0 4px 14px rgba(160,110,60,.14) }
+.p3 { --bg: #162036; --card: #1F2D4A; --ink: #EEF3FB; --ink2: #A9B7CE; --line: #2D3E61; --pri: #8DBBEA; --hero1: #2D4577; --hero2: #22345A; --warn: #F2A365; --warn-ink: #FFC9A0; --warn-soft: rgba(242,163,101,.16); --over-a: #E0813F; --over-b: #F2A365; --ok: #7FB0E3; --track: #2D3E61; --head: 'Quicksand', sans-serif; --body: 'Nunito', sans-serif; --navbg: rgba(31,45,74,.96); --fab: #F2A365; --fabink: #162036; --shadow: 0 4px 14px rgba(0,0,0,.25) }
+.t { font-variant-numeric: tabular-nums }
+.row { display: flex; align-items: center; gap: 8px }
+.sp { justify-content: space-between }
+.hi { font-family: var(--head); font-size: 17px; font-weight: 700 }
+.pill { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px; background: var(--card); color: var(--ink2); box-shadow: var(--shadow) }
+.hero { background: linear-gradient(145deg, var(--hero1), var(--hero2)); border-radius: 26px; padding: 16px 18px 17px; margin-top: 14px }
+.hero .lab { font-size: 12.5px; font-weight: 700; color: var(--ink2) }
+.hero .num { font-family: var(--head); font-size: 42px; font-weight: 700; line-height: 1.05; letter-spacing: -.01em; margin-top: 2px }
+.hero .num small { font-size: 18px; font-weight: 600; margin-right: 5px; color: var(--ink2) }
+.hero .sub { font-size: 12.5px; color: var(--ink2); margin-top: 4px }
+.mood { display: flex; gap: 11px; align-items: flex-start; background: var(--card); border-radius: 22px; padding: 13px 14px; margin-top: 12px; box-shadow: var(--shadow) }
+.mood svg { width: 36px; height: 36px; flex: none }
+.mood b { font-family: var(--head); font-size: 15px; font-weight: 700; display: block }
+.mood p { font-size: 12.5px; color: var(--ink2); margin-top: 2px }
+.lanes { margin-top: 12px; display: grid; gap: 9px }
+.lane .l { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px }
+.lane .l span:last-child { color: var(--ink2) }
+.track { position: relative; height: 8px; border-radius: 99px; background: var(--track) }
+.track > i { display: block; height: 100%; border-radius: 99px; background: var(--ok) }
+.track > i.w { background: var(--warn) }
+.track > i.o { background: repeating-linear-gradient(135deg, var(--over-a) 0 5px, var(--over-b) 5px 10px) }
+.track > s { position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 3px; background: var(--ink); left: 60%; opacity: .75 }
+.help { font-size: 12.5px; color: var(--ink2); margin-top: 11px; padding: 0 4px }
+.help b { color: var(--ink); font-weight: 800 }
+.h4 { font-family: var(--head); font-size: 15px; font-weight: 700; margin: 18px 4px 7px; display: flex; justify-content: space-between; align-items: baseline }
+.h4 small { font-family: var(--body); font-size: 11px; font-weight: 600; color: var(--ink2) }
+.card { background: var(--card); border-radius: 22px; padding: 4px 14px; box-shadow: var(--shadow) }
+.it { padding: 10px 0 }
+.it + .it { border-top: 1px solid var(--line) }
+.it .l1 { display: flex; align-items: center; gap: 8px; margin-bottom: 7px }
+.it .l1 b { flex: 1; font-size: 13.5px; font-weight: 800 }
+.it .pc { font-size: 12.5px; font-weight: 800; color: var(--ink2) }
+.it .l2 { font-size: 12px; color: var(--ink2); margin-top: 6px }
+.it .l2 b { color: var(--ink); font-weight: 800 }
+.chip { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: var(--warn-soft); color: var(--warn-ink); white-space: nowrap }
+.nav { position: absolute; inset: auto 0 0 0; height: 66px; background: var(--navbg); display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 10.5px; font-weight: 700; color: var(--ink2); border-radius: 22px 22px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,.06) }
+.nav b { color: var(--ink) }
+.nav i { display: block; width: 20px; height: 20px; border-radius: 8px; margin: 0 auto 2px; background: currentColor; opacity: .22 }
+.nav b i { opacity: .9; background: var(--pri) }
+.fab { width: 48px; height: 48px; border-radius: 99px; background: var(--fab); color: var(--fabink); font-size: 26px; font-weight: 700; display: grid; place-items: center; margin: -26px auto 0; box-shadow: 0 8px 16px rgba(0,0,0,.2) }
+.p2 .hero { position: relative; overflow: hidden }
+.p2 .hero::after { content: ''; position: absolute; right: -26px; top: -26px; width: 100px; height: 100px; border-radius: 99px; background: rgba(255,255,255,.5) }
+.p2 .hero > * { position: relative; z-index: 1 }
+</style>
+
+<div class="wrap">
+  <h1>Resumen más amigable</h1>
+  <p class="lead">El mismo Resumen en tres estilos relajados: letras redondeadas, colores suaves, esquinas amplias y un tono de voz que te acompaña. Se mantienen el balance, el % de presupuesto, el ritmo del mes y los grupos «Ojo con estas» y «Aún tienes margen».</p>
+
+  <div class="top">
+    <section class="panel">
+      <h2>Cómo cambia la forma de hablar</h2>
+      <table>
+        <thead><tr><th>Antes</th><th>Ahora</th></tr></thead>
+        <tbody>
+          <tr><td>Balance del mes</td><td>Lo que tienes este mes</td></tr>
+          <tr><td>Vas muy rápido</td><td>Vas un poco rápido este mes</td></tr>
+          <tr><td>Evita gastar en</td><td>Ojo con estas</td></tr>
+          <tr><td>Sin margen / Con margen</td><td>Aún tienes margen</td></tr>
+          <tr><td>Excedido · +S/ 30</td><td>Pasaste S/ 30</td></tr>
+          <tr><td>Sin movimientos este mes</td><td>Aún no hay nada por aquí. ¿Anotamos el primero?</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>Las letras</h2>
+      <div class="fonts">
+        <div><p class="n" style="font-family:'Nunito'">S/ 1,750 · Brisa</p><small>Nunito: redonda y muy legible, también en números pequeños.</small></div>
+        <div><p class="n" style="font-family:'Fredoka';font-weight:600">S/ 1,750 · Arena</p><small>Fredoka para títulos y cifras grandes (más juguetona) con Nunito para el texto.</small></div>
+        <div><p class="n" style="font-family:'Quicksand';font-weight:700">S/ 1,750 · Atardecer</p><small>Quicksand para títulos (fina y suave), Nunito para el texto.</small></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Qué se mantiene</h2>
+      <p style="margin:0 0 6px;color:var(--muted);font-size:14px">Azul para ingresos y cobre para gastos, sin verde ni rojo. Los avisos llevan palabras y un patrón rayado, no solo color. También el modo oscuro, el modo privado del ojo y el orden por mayor consumo.</p>
+    </section>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="col">
+      <div class="ph"><div class="scr p1" data-slot></div></div>
+      <div class="txt">
+        <span class="tag">Brisa</span>
+        <h2>Aire fresco y azul suave</h2>
+        <p>Es la más cercana a la marca actual: el azul se aclara, el fondo es casi blanco y el dorado desaparece.</p>
+        <dl>
+          <dt>Colores</dt><dd>Azul cielo, durazno para los avisos <span class="sw"><i style="background:#3B73A8"></i><i style="background:#DCEAF8"></i><i style="background:#E39A5C"></i></span></dd>
+          <dt>Sensación</dt><dd>Limpia y tranquila, la menos arriesgada.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="col">
+      <div class="ph"><div class="scr p2" data-slot></div></div>
+      <div class="txt">
+        <span class="tag">Arena</span>
+        <h2>Cálida, como una libreta</h2>
+        <p>Fondo crema, tarjeta con un sol suave y letras más juguetonas. Es la que más se aparta de lo ejecutivo.</p>
+        <dl>
+          <dt>Colores</dt><dd>Crema, azul petróleo y coral para los avisos <span class="sw"><i style="background:#FBDDBB"></i><i style="background:#2F6F8F"></i><i style="background:#E07A5F"></i></span></dd>
+          <dt>Sensación</dt><dd>Cercana y acogedora, la más relajada.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="col">
+      <div class="ph"><div class="scr p3" data-slot></div></div>
+      <div class="txt">
+        <span class="tag">Atardecer</span>
+        <h2>Modo oscuro sin dureza</h2>
+        <p>Azul noche suave en vez de negro, con acentos durazno. Sirve para usar la app de noche sin cansar la vista.</p>
+        <dl>
+          <dt>Colores</dt><dd>Azul noche, celeste y durazno <span class="sw"><i style="background:#162036"></i><i style="background:#8DBBEA"></i><i style="background:#F2A365"></i></span></dd>
+          <dt>Sensación</dt><dd>Calma de fin de día. Sería el modo oscuro de cualquiera de las otras dos.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel reco">
+    <h2>Recomendación</h2>
+    <p>Arena es la que mejor responde a «relajación y que te ayude con tus problemas»: el fondo cálido, la letra redondeada y los mensajes que te hablan en vez de mostrar solo cifras. Si prefieres no alejarte de la marca azul, Brisa es el punto medio. Atardecer pasaría a ser el modo oscuro del estilo que elijas.</p>
+    <p>Al implementarlo, la letra se incluye dentro de la app para que funcione sin internet. Son unos pocos archivos de fuente y los colores cambian en un solo lugar (<code>index.css</code>), así que el cambio no toca la lógica.</p>
+  </section>
+</div>
+
+<template id="tpl">
+  <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Noviembre ▾</span></div>
+
+  <section class="hero">
+    <p class="lab">Lo que tienes este mes</p>
+    <p class="num t"><small>S/</small>1,750</p>
+    <p class="sub t">Ingresaste 4,200 y gastaste 2,450.</p>
+  </section>
+
+  <section class="mood">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--warn-soft)"/><circle cx="14" cy="17" r="2.2" fill="var(--warn-ink)"/><circle cx="26" cy="17" r="2.2" fill="var(--warn-ink)"/><path d="M13 26 Q20 29 27 26" fill="none" stroke="var(--warn-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <div><b>Vas un poco rápido este mes</b><p>Ya usaste el 80 % de tu presupuesto y va el 60 % del mes. Con calma, aún se puede.</p></div>
+  </section>
+
+  <div class="lanes">
+    <div class="lane"><div class="l"><span>Presupuesto usado</span><span class="t">80 %</span></div><div class="track"><i class="w" style="width:80%"></i></div></div>
+    <div class="lane"><div class="l"><span>Mes transcurrido</span><span class="t">60 %</span></div><div class="track"><i style="width:60%"></i></div></div>
+  </div>
+  <p class="help t">Te quedan <b>S/ 620</b> para 12 días, unos <b>S/ 52 al día</b>.</p>
+
+  <p class="h4">Ojo con estas <small>La marca es hoy</small></p>
+  <div class="card">
+    <div class="it"><div class="l1"><b>Ocio</b><span class="chip">Pasaste S/ 30</span><span class="pc t">112 %</span></div><div class="track"><i class="o" style="width:100%"></i><s></s></div><p class="l2 t"><b>S/ 280</b> de 250</p></div>
+    <div class="it"><div class="l1"><b>Vivienda</b><span class="chip">Llegó al tope</span><span class="pc t">100 %</span></div><div class="track"><i class="w" style="width:100%"></i><s></s></div><p class="l2 t"><b>S/ 900</b> de 900</p></div>
+    <div class="it"><div class="l1"><b>Comida</b><span class="chip">Va en 80 %</span><span class="pc t">80 %</span></div><div class="track"><i class="w" style="width:80%"></i><s></s></div><p class="l2 t">Quedan <b>S/ 160</b> · unos <b>S/ 13 al día</b></p></div>
+  </div>
+
+  <p class="h4">Aún tienes margen</p>
+  <div class="card">
+    <div class="it"><div class="l1"><b>Transporte</b><span class="pc t">63 %</span></div><div class="track"><i style="width:63%"></i><s></s></div><p class="l2 t">Quedan <b>S/ 220</b> · unos <b>S/ 18 al día</b></p></div>
+    <div class="it"><div class="l1"><b>Salud</b><span class="pc t">40 %</span></div><div class="track"><i style="width:40%"></i><s></s></div><p class="l2 t">Quedan <b>S/ 240</b> · unos <b>S/ 20 al día</b></p></div>
+  </div>
+
+  <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+</template>
+
+<script>
+  // Cada celular recibe el mismo contenido; solo cambian los tokens de estilo (.p1, .p2, .p3)
+  var tpl = document.getElementById('tpl');
+  document.querySelectorAll('[data-slot]').forEach(function (el) { el.appendChild(tpl.content.cloneNode(true)); });
+</script>
