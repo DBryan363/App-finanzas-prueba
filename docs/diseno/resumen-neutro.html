@@ -1,0 +1,208 @@
+<title>Mis Finanzas · Resumen neutro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: tres celulares lado a lado, casi sin texto alrededor; selector claro/oscuro arriba */
+:root {
+  --bg: #F4F4F2; --fg: #18181B; --muted: #71717A; --line: #E4E4E7; --panel: #FFFFFF; --sel: #18181B; --selink: #FFFFFF;
+  --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111113; --fg: #F4F4F5; --muted: #A1A1AA; --line: #2E2E33; --panel: #1C1C1F; --sel: #F4F4F5; --selink: #111113; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #111113; --fg: #F4F4F5; --muted: #A1A1AA; --line: #2E2E33; --panel: #1C1C1F; --sel: #F4F4F5; --selink: #111113; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px }
+.wrap { max-width: 1060px; margin: 0 auto }
+h1 { font-size: clamp(24px, 4vw, 30px); line-height: 1.15; margin: 0 0 6px; font-weight: 800 }
+.lead { color: var(--muted); margin: 0 0 18px }
+.sel { display: flex; gap: 8px; margin-bottom: 28px }
+.sel button { font: inherit; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer }
+.sel button[aria-pressed="true"] { background: var(--sel); color: var(--selink); border-color: var(--sel) }
+.sel button:focus-visible { outline: 3px solid var(--muted); outline-offset: 2px }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px 24px; align-items: start }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center }
+.col b.tag { font-size: 15px }
+.col span.note { font-size: 13px; color: var(--muted) }
+
+/* ---------- Celular neutro ---------- */
+.ph { width: 300px; max-width: 100%; border-radius: 38px; background: #0d0d0f; padding: 9px; box-shadow: 0 16px 36px rgba(0,0,0,.18); text-align: left }
+.scr {
+  --bg: #F4F4F2; --card: #FFFFFF; --ink: #18181B; --ink2: #71717A; --line: #E7E7EA; --soft: #ECECE9; --warnbg: #E6E3DD;
+  --s1: #27272A; --s2: #71717A; --s3: #A1A1AA; --s4: #D4D4D8; --track: #E4E4E7; --shadow: 0 2px 10px rgba(0,0,0,.05);
+  background: var(--bg); color: var(--ink); border-radius: 30px; overflow: hidden; position: relative; padding: 18px 16px 84px; min-height: 640px; font-family: 'Nunito', sans-serif; font-size: 13px; line-height: 1.3
+}
+.scr.dk { --bg: #17171A; --card: #222226; --ink: #F4F4F5; --ink2: #A1A1AA; --line: #303036; --soft: #2A2A2E; --warnbg: #34312C; --s1: #E4E4E7; --s2: #A1A1AA; --s3: #71717A; --s4: #46464D; --track: #34343A; --shadow: none }
+.scr * { margin: 0 }
+.t { font-variant-numeric: tabular-nums }
+.row { display: flex; align-items: center; gap: 8px }
+.sp { justify-content: space-between }
+.mut { color: var(--ink2) }
+.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--card); color: var(--ink2); box-shadow: var(--shadow) }
+.hi { font-size: 16px; font-weight: 800 }
+.num { font-size: 44px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em }
+.num small { font-size: 18px; font-weight: 700; margin-right: 4px; color: var(--ink2) }
+.io { display: flex; gap: 12px; font-size: 12.5px; font-weight: 700; color: var(--ink2); margin-top: 6px; align-items: center }
+.io .badge { margin-left: auto }
+.badge { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--soft); color: var(--ink) }
+.track { position: relative; height: 6px; border-radius: 99px; background: var(--track) }
+.track > i { display: block; height: 100%; border-radius: 99px; background: var(--s1) }
+.track > s { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 2px; background: var(--ink2); left: 60% }
+.stk { display: flex; gap: 3px; height: 10px }
+.stk i { display: block; border-radius: 99px }
+.leg { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 7px; font-size: 11.5px; font-weight: 700; color: var(--ink2) }
+.leg span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 99px; background: var(--c); margin-right: 4px }
+.h { font-size: 13px; font-weight: 800; margin: 18px 0 8px; display: flex; justify-content: space-between; align-items: baseline }
+.h a { font-size: 12px; color: var(--ink2) }
+.mv { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 }
+.mv + .mv { border-top: 1px solid var(--line) }
+.mv b { font-size: 13px; display: block }
+.mv span { font-size: 11.5px; color: var(--ink2) }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: var(--warnbg) }
+.nav { position: absolute; inset: auto 0 0 0; height: 64px; background: var(--card); display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 10.5px; font-weight: 700; color: var(--ink2); border-top: 1px solid var(--line) }
+.nav b { color: var(--ink) }
+.nav i { display: block; width: 20px; height: 20px; border-radius: 7px; margin: 0 auto 2px; background: currentColor; opacity: .2 }
+.nav b i { opacity: .9 }
+.fab { width: 48px; height: 48px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: 26px; font-weight: 700; display: grid; place-items: center; margin: -26px auto 0; box-shadow: 0 6px 14px rgba(0,0,0,.2) }
+
+/* V1 mosaicos */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px }
+.tile { background: var(--card); border-radius: 18px; padding: 11px 12px; box-shadow: var(--shadow) }
+.tile.w { background: var(--warnbg); box-shadow: none }
+.tile .k { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink2) }
+.tile .v { font-size: 24px; font-weight: 800; margin: 2px 0 6px; line-height: 1.1 }
+.tile .d { font-size: 11.5px; font-weight: 700; color: var(--ink2) }
+
+/* V2 anillos */
+.rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 18px; text-align: center }
+.ring { position: relative; width: 72px; height: 72px; margin: 0 auto }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg) }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; font-weight: 800 }
+.rings p { font-size: 11.5px; font-weight: 700; color: var(--ink2); margin-top: 5px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+
+/* V3 filas */
+.kp { display: flex; align-items: center; gap: 11px; padding: 11px 2px }
+.kp + .kp { border-top: 1px solid var(--line) }
+.kp .bub { width: 32px; height: 32px; border-radius: 99px; background: var(--soft); display: grid; place-items: center; flex: none }
+.kp .bub.w { background: var(--warnbg) }
+.kp .l { flex: 1; font-size: 13px; font-weight: 700 }
+.kp .v { font-size: 17px; font-weight: 800 }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M4 7l6 6 4-4 6 6"/><path d="M20 11v4h-4"/></symbol>
+</svg>
+
+<div class="wrap">
+  <h1>Resumen neutro</h1>
+  <p class="lead">Menos texto, más cifras. Paleta neutra: los colores se elegirán después.</p>
+
+  <div class="sel" role="group" aria-label="Modo">
+    <button type="button" data-dk="0" aria-pressed="true">Claro</button>
+    <button type="button" data-dk="1" aria-pressed="false">Oscuro</button>
+  </div>
+
+  <div class="grid">
+
+    <!-- V1 -->
+    <div class="col">
+      <div class="ph"><div class="scr" data-ph>
+        <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Nov ▾</span></div>
+        <p class="num t" style="margin-top:20px"><small>S/</small>1,750</p>
+        <div class="io t"><span>↑ 4,200</span><span>↓ 2,450</span><span class="badge"><svg class="ic" style="width:13px;height:13px"><use href="#i-down"/></svg>8 %</span></div>
+
+        <div class="tiles">
+          <div class="tile w"><p class="k"><svg class="ic"><use href="#i-gauge"/></svg>Presupuesto</p><p class="v t">80 %</p><div class="track"><i style="width:80%"></i><s></s></div></div>
+          <div class="tile"><p class="k"><svg class="ic"><use href="#i-cal"/></svg>Por día</p><p class="v t">S/ 52</p><p class="d t">12 días</p></div>
+          <div class="tile"><p class="k"><svg class="ic"><use href="#i-goal"/></svg>Meta</p><p class="v t">88 %</p><div class="track"><i style="width:88%"></i></div></div>
+          <div class="tile w"><p class="k"><svg class="ic"><use href="#i-alert"/></svg>Ojo</p><p class="v">3</p><p class="d">Ocio · Viv. · Comida</p></div>
+        </div>
+
+        <p class="h">En qué se va <a>Ver ›</a></p>
+        <div class="stk"><i style="width:37%;background:var(--s1)"></i><i style="width:26%;background:var(--s2)"></i><i style="width:15%;background:var(--s3)"></i><i style="width:22%;background:var(--s4)"></i></div>
+        <div class="leg"><span style="--c:var(--s1)">Vivienda</span><span style="--c:var(--s2)">Comida</span><span style="--c:var(--s3)">Transp.</span><span style="--c:var(--s4)">Otras</span></div>
+
+        <p class="h">Lo último <a>Ver ›</a></p>
+        <div class="mv"><div><b>Supermercado</b><span>Hoy</span></div><b class="t">− 86.40</b></div>
+        <div class="mv"><div><b>Taxi</b><span>Ayer</span></div><b class="t">− 18.00</b></div>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <b class="tag">V1 · Mosaicos</b>
+      <span class="note">4 fichas, 1 cifra cada una</span>
+    </div>
+
+    <!-- V2 -->
+    <div class="col">
+      <div class="ph"><div class="scr" data-ph>
+        <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Nov ▾</span></div>
+        <p class="num t" style="margin-top:20px"><small>S/</small>1,750</p>
+        <div class="io t"><span>↑ 4,200</span><span>↓ 2,450</span><span class="badge"><svg class="ic" style="width:13px;height:13px"><use href="#i-down"/></svg>8 %</span></div>
+
+        <div class="rings">
+          <div><div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--track)" stroke-width="5"/><circle cx="20" cy="20" r="16" fill="none" stroke="var(--s1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="80.4 100.5"/><line x1="3.8" y1="8.2" x2="10.3" y2="12.9" stroke="var(--ink2)" stroke-width="2" stroke-linecap="round"/></svg><b class="t">80 %</b></div><p>Presupuesto</p></div>
+          <div><div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--track)" stroke-width="5"/><circle cx="20" cy="20" r="16" fill="none" stroke="var(--s2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="88.4 100.5"/></svg><b class="t">88 %</b></div><p>Meta</p></div>
+          <div><div class="ring" style="background:var(--soft);border-radius:99px"><b class="t" style="font-size:14px">S/ 52</b></div><p>Por día</p></div>
+        </div>
+
+        <p class="h" style="margin-top:22px">Ojo</p>
+        <div class="chips">
+          <span class="chip"><svg class="ic" style="width:13px;height:13px"><use href="#i-alert"/></svg>Ocio</span>
+          <span class="chip"><svg class="ic" style="width:13px;height:13px"><use href="#i-alert"/></svg>Vivienda</span>
+          <span class="chip"><svg class="ic" style="width:13px;height:13px"><use href="#i-alert"/></svg>Comida</span>
+        </div>
+
+        <p class="h" style="margin-top:22px">En qué se va <a>Ver ›</a></p>
+        <div class="stk"><i style="width:37%;background:var(--s1)"></i><i style="width:26%;background:var(--s2)"></i><i style="width:15%;background:var(--s3)"></i><i style="width:22%;background:var(--s4)"></i></div>
+        <div class="leg"><span style="--c:var(--s1)">Vivienda</span><span style="--c:var(--s2)">Comida</span><span style="--c:var(--s3)">Transp.</span><span style="--c:var(--s4)">Otras</span></div>
+
+        <p class="h" style="margin-top:22px">Lo último <a>Ver ›</a></p>
+        <div class="mv"><div><b>Supermercado</b><span>Hoy</span></div><b class="t">− 86.40</b></div>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <b class="tag">V2 · Anillos</b>
+      <span class="note">3 indicadores de un vistazo</span>
+    </div>
+
+    <!-- V3 -->
+    <div class="col">
+      <div class="ph"><div class="scr" data-ph>
+        <div class="row sp"><p class="hi">Hola, Ana</p><span class="pill">Nov ▾</span></div>
+        <p class="num t" style="margin-top:20px"><small>S/</small>1,750</p>
+        <div class="io t"><span>↑ 4,200</span><span>↓ 2,450</span></div>
+
+        <div style="margin-top:14px">
+          <div class="kp"><span class="bub w"><svg class="ic"><use href="#i-gauge"/></svg></span><span class="l">Presupuesto</span><span class="v t">80 %</span></div>
+          <div class="kp"><span class="bub"><svg class="ic"><use href="#i-cal"/></svg></span><span class="l">Por día</span><span class="v t">S/ 52</span></div>
+          <div class="kp"><span class="bub"><svg class="ic"><use href="#i-goal"/></svg></span><span class="l">Meta</span><span class="v t">88 %</span></div>
+          <div class="kp"><span class="bub w"><svg class="ic"><use href="#i-alert"/></svg></span><span class="l">Ojo</span><span class="v">3 ›</span></div>
+          <div class="kp"><span class="bub"><svg class="ic"><use href="#i-down"/></svg></span><span class="l">vs. octubre</span><span class="v t">−8 %</span></div>
+        </div>
+
+        <p class="h">En qué se va <a>Ver ›</a></p>
+        <div class="stk"><i style="width:37%;background:var(--s1)"></i><i style="width:26%;background:var(--s2)"></i><i style="width:15%;background:var(--s3)"></i><i style="width:22%;background:var(--s4)"></i></div>
+        <div class="leg"><span style="--c:var(--s1)">Vivienda</span><span style="--c:var(--s2)">Comida</span><span style="--c:var(--s3)">Transp.</span><span style="--c:var(--s4)">Otras</span></div>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <b class="tag">V3 · Indicadores</b>
+      <span class="note">Una fila por dato, sin gráficos extra</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  var bs = document.querySelectorAll('.sel button'), fs = document.querySelectorAll('[data-ph]');
+  bs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      fs.forEach(function (f) { f.classList.toggle('dk', b.dataset.dk === '1'); });
+    });
+  });
+</script>
