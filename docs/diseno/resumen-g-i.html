@@ -1,0 +1,410 @@
+<title>Mis Finanzas · Alertas y medidor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: panel de reglas arriba; luego dos filas de tres celulares, G (alertas primero) e I (medidor) */
+:root {
+  --bg: #F1F3F8; --fg: #0B1F3A; --muted: #4b556a; --line: #D9DFEA; --panel: #FFFFFF; --gold: #8A6A22;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0A1220; --fg: #E8ECF4; --muted: #A3AEC4; --line: #25324A; --panel: #111C30; --gold: #D9B96E; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0A1220; --fg: #E8ECF4; --muted: #A3AEC4; --line: #25324A; --panel: #111C30; --gold: #D9B96E; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px }
+.wrap { max-width: 1120px; margin: 0 auto }
+h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; letter-spacing: -.01em }
+h2 { font-size: 20px; margin: 0 0 4px; text-wrap: balance }
+h3.sec { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin: 0 0 4px }
+.sec-lead { color: var(--muted); max-width: 66ch; margin: 0 0 22px; font-size: 14px }
+.lead { color: var(--muted); max-width: 66ch; margin: 0 0 24px }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px }
+.panel h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--gold) }
+.panel ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted) }
+.panel li { margin: 4px 0 }
+.panel b { color: var(--fg) }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 44px }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 28px; align-items: start; margin-bottom: 56px }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: center }
+.col .txt { width: 100%; max-width: 340px }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold) }
+.txt p { margin: 2px 0 8px; color: var(--muted); font-size: 14px }
+.txt dl { margin: 0; font-size: 13px; color: var(--muted) }
+.txt dt { font-weight: 700; color: var(--fg); margin-top: 8px }
+.txt dd { margin: 2px 0 0 }
+.reco p { margin: 6px 0 0; color: var(--muted); max-width: 72ch }
+
+/* ---------- Celular (tokens de la app, siempre tema claro) ---------- */
+.ph {
+  --a-bg: #F3F5F9; --a-card: #fff; --a-ink: #0B1F3A; --a-ink2: #4b556a; --a-line: #E3E8F0;
+  --a-hero: #0B1F3A; --a-hero2: #17345e; --a-gold: #C9A55A;
+  --a-inc: #1F6FB2; --a-exp: #C8742B; --a-ok: #17345e; --a-warn: #C8742B; --a-over: #9a3f0c;
+  width: 300px; max-width: 100%; border-radius: 34px; background: #14161c; padding: 9px; box-shadow: 0 14px 34px rgba(11,31,58,.22);
+}
+.scr { background: var(--a-bg); color: var(--a-ink); border-radius: 26px; overflow: hidden; position: relative; padding: 16px 14px 76px; min-height: 640px; font-size: 13px; line-height: 1.3 }
+.scr.w { background: #fff }
+.scr * { margin: 0 }
+.t { font-variant-numeric: tabular-nums }
+.row { display: flex; align-items: center; gap: 8px }
+.sp { justify-content: space-between }
+.mut { color: var(--a-ink2) }
+.cap { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--a-ink2) }
+.h3 { font-size: 14px; font-weight: 700 }
+.lnk { font-size: 12px; font-weight: 600; color: var(--a-inc) }
+.sub2 { font-size: 11.5px; color: var(--a-ink2) }
+.mes { font-size: 12px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center }
+.mes u { text-decoration: none; opacity: .55 }
+.eye { width: 18px; height: 18px; opacity: .5 }
+.nav { position: absolute; inset: auto 0 0 0; height: 62px; background: rgba(255,255,255,.96); border-top: 1px solid var(--a-line); display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 10px; font-weight: 600; color: var(--a-ink2) }
+.nav b { color: var(--a-ink) }
+.nav i { display: block; width: 20px; height: 20px; border-radius: 6px; margin: 0 auto 2px; background: currentColor; opacity: .22 }
+.nav b i { opacity: .85 }
+.fab { width: 46px; height: 46px; border-radius: 15px; background: var(--a-hero); color: var(--a-gold); font-size: 24px; display: grid; place-items: center; margin: -24px auto 0; box-shadow: 0 6px 14px rgba(11,31,58,.3) }
+.card { background: var(--a-card); border-radius: 16px; border: 1px solid var(--a-line) }
+.big { font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05 }
+.big small { font-size: 16px; font-weight: 600; letter-spacing: 0; margin-right: 4px; color: var(--a-ink2) }
+
+.track { position: relative; height: 6px; border-radius: 99px; background: rgba(11,31,58,.1) }
+.track.b { height: 9px }
+.track > i { display: block; height: 100%; border-radius: 99px; background: var(--a-ok) }
+.track > i.w { background: var(--a-warn) }
+.track > i.o { background: repeating-linear-gradient(135deg, var(--a-over) 0 4px, #c8742b 4px 8px) }
+.track > s { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 2px; background: var(--a-ink); left: 60% }
+.pc { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums }
+.pc.w { color: #9a531a }
+.pc.o { color: #8a3606 }
+.estado { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; white-space: nowrap }
+.estado.o { background: rgba(154,63,12,.14); color: #8a3606 }
+.estado.w { background: rgba(200,116,43,.15); color: #9a531a }
+.estado.k { background: rgba(23,52,94,.1); color: #17345e }
+.ritmo { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px }
+.ritmo.o { background: rgba(154,63,12,.14); color: #8a3606 }
+.ritmo.k { background: rgba(23,52,94,.1); color: #17345e }
+.grp { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--a-ink2); margin: 16px 0 6px }
+
+/* G: filas */
+.gr { padding: 9px 12px }
+.gr + .gr { border-top: 1px solid var(--a-line) }
+.gr .l1 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px }
+.gr .l1 b { flex: 1; font-size: 13px; font-weight: 600 }
+.gr .l2 { font-size: 11.5px; color: var(--a-ink2); margin-top: 5px }
+.gr .l2 b { color: var(--a-ink); font-weight: 700 }
+.gday { display: flex; align-items: baseline; gap: 8px }
+.gday b { flex: 1; font-size: 13px; font-weight: 600 }
+.gday .v { font-size: 11.5px; color: var(--a-ink2) }
+.gday .d { font-weight: 800; font-size: 13px; width: 70px; text-align: right }
+.okline { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; font-size: 12.5px }
+.okline b { font-weight: 600 }
+
+/* I */
+.ringBox { position: relative; width: 124px; height: 124px; flex: none }
+.ringBox svg { width: 100%; height: 100%; transform: rotate(-90deg) }
+.ringIn { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
+.ringIn .big { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1 }
+.gauge { position: relative; width: 240px; margin: 12px auto 0 }
+.gauge svg { width: 100%; display: block }
+.gauge .num { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center }
+.gauge .num .big { font-size: 34px }
+.chipR { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 700; margin: 0 5px 5px 0 }
+.chipR.o { background: rgba(154,63,12,.14); color: #8a3606 }
+.chipR.w { background: rgba(200,116,43,.15); color: #9a531a }
+.lane { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: end }
+.lane + .lane { margin-top: 12px }
+.lane .track { grid-column: 1 / -1 }
+.lane .pc { font-size: 17px }
+.r2 { display: grid; grid-template-columns: 74px 1fr 38px; gap: 9px; align-items: center; padding: 7px 0 }
+.r2 + .r2 { border-top: 1px solid var(--a-line) }
+.r2 .n { font-weight: 600; font-size: 12.5px }
+.r2 .pc { font-size: 12.5px }
+</style>
+
+<div class="wrap">
+  <h1>Alertas y medidor del mes</h1>
+  <p class="lead">Seis variantes más de las opciones G (alertas primero) e I (medidor). En todas, arriba van el balance y cuánto presupuesto llevas gastado. Ejemplo a mitad de mes: día 18 de 30, quedan 12 días.</p>
+
+  <div class="rules">
+    <section class="panel">
+      <h2>Idea nueva: el ritmo</h2>
+      <ul>
+        <li><b>Ritmo</b> compara el % de presupuesto gastado con el % del mes que pasó. Hoy: 80 % gastado y 60 % del mes, es decir, 20 puntos por delante.</li>
+        <li><b>Al ritmo</b>: hasta 5 puntos por delante. <b>Algo rápido</b>: de 5 a 15. <b>Muy rápido</b>: más de 15.</li>
+        <li>Se dice con palabras (“Vas muy rápido”) para que no haga falta interpretar barras.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Idea nueva: cuánto puedo gastar</h2>
+      <ul>
+        <li><b>Sin margen</b>: categorías que llegaron al tope o se pasaron. Aquí se evita gastar.</li>
+        <li><b>Con margen</b>: lo que queda de cada tope entre los días que faltan. Ejemplo: Comida quedan S/ 160 entre 12 días son unos S/ 13 al día.</li>
+        <li>Las categorías sin tope no entran en este cálculo.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ==================== G ==================== -->
+  <h3 class="sec">Opción G · Alertas primero</h3>
+  <p class="sec-lead">Las categorías se ordenan por riesgo y la pantalla te dice qué evitar. Las tres variantes cambian cuánta orientación das.</p>
+  <div class="grid">
+
+    <!-- G1 -->
+    <div class="col">
+      <div class="ph"><div class="scr">
+        <div class="row sp"><span class="mes">Noviembre 2026 <u>▾</u></span><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+
+        <p class="cap" style="margin-top:16px">Balance del mes</p>
+        <p class="big t"><small>S/</small>1,750</p>
+        <p class="mut t" style="margin-top:3px;font-size:12px">Ingresos 4,200 · Gastos 2,450</p>
+
+        <div style="margin-top:12px">
+          <div class="row sp" style="margin-bottom:6px"><span style="font-size:12.5px"><b class="t">80 %</b> del presupuesto gastado</span><span class="ritmo o">▲ Muy rápido</span></div>
+          <div class="track"><i class="w" style="width:80%"></i><s></s></div>
+          <p class="sub2" style="margin-top:6px">La marca es hoy: va el 60 % del mes.</p>
+        </div>
+
+        <div class="row sp" style="margin-top:16px"><span class="h3">Evita gastar en</span><span class="estado o">3</span></div>
+        <div class="card" style="margin-top:7px">
+          <div class="gr"><div class="l1"><b>Ocio</b><span class="estado o">▲ Excedido</span></div><div class="track"><i class="o" style="width:100%"></i><s></s></div><p class="l2 t"><b>S/ 280</b> de 250 · pasaste S/ 30</p></div>
+          <div class="gr"><div class="l1"><b>Vivienda</b><span class="estado w">! 100 %</span></div><div class="track"><i class="w" style="width:100%"></i><s></s></div><p class="l2 t"><b>S/ 900</b> de 900 · sin margen</p></div>
+          <div class="gr"><div class="l1"><b>Comida</b><span class="estado w">! 80 %</span></div><div class="track"><i class="w" style="width:80%"></i><s></s></div><p class="l2 t"><b>S/ 640</b> de 800 · quedan S/ 160</p></div>
+        </div>
+
+        <div class="card okline" style="margin-top:12px"><span><b>Vas bien</b> · Transporte 63 % · Salud 40 %</span><span class="lnk">Ver ›</span></div>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">G1 · Delgada</span>
+        <h2>Las alertas en una sola tarjeta</h2>
+        <p>La G original, con las tres alertas juntas en una tarjeta con divisores y las que van bien resumidas en una línea.</p>
+        <dl>
+          <dt>Cambia</dt><dd>Se agrega el ritmo (“Muy rápido”). Las alertas ocupan unos 60 px cada una en vez de 85. “Vas bien” se pliega y se abre con “Ver”.</dd>
+          <dt>Ideal si</dt><dd>Quieres la misma G, pero más corta, con todo visible sin scroll.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- G2 -->
+    <div class="col">
+      <div class="ph"><div class="scr">
+        <div class="row sp"><span class="mes">Noviembre 2026 <u>▾</u></span><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+
+        <p class="cap" style="margin-top:16px">Balance del mes</p>
+        <p class="big t"><small>S/</small>1,750</p>
+        <p class="mut t" style="margin-top:3px;font-size:12px">Ingresos 4,200 · Gastos 2,450</p>
+
+        <div style="margin-top:12px">
+          <div class="row sp" style="margin-bottom:6px"><span style="font-size:12.5px"><b class="t">80 %</b> del presupuesto gastado</span><span class="ritmo o">▲ Muy rápido</span></div>
+          <div class="track"><i class="w" style="width:80%"></i><s></s></div>
+        </div>
+
+        <p class="grp" style="margin-top:18px">Sin margen · evita gastar</p>
+        <div class="card" style="padding:4px 12px">
+          <div class="gday" style="padding:8px 0"><b>Ocio</b><span class="v t">S/ 280 de 250</span><span class="d" style="color:#8a3606">▲ +S/ 30</span></div>
+          <div class="gday" style="padding:8px 0;border-top:1px solid var(--a-line)"><b>Vivienda</b><span class="v t">S/ 900 de 900</span><span class="d" style="color:#9a531a">! S/ 0</span></div>
+        </div>
+
+        <p class="grp">Con margen · hasta fin de mes</p>
+        <div class="card" style="padding:4px 12px">
+          <div style="padding:8px 0"><div class="gday"><b>Comida <span class="estado w" style="margin-left:4px">! 80 %</span></b><span class="d t">S/ 13 /día</span></div><p class="sub2 t" style="margin-top:2px">Quedan S/ 160 de 800</p></div>
+          <div style="padding:8px 0;border-top:1px solid var(--a-line)"><div class="gday"><b>Transporte</b><span class="d t">S/ 18 /día</span></div><p class="sub2 t" style="margin-top:2px">Quedan S/ 220 de 600</p></div>
+          <div style="padding:8px 0;border-top:1px solid var(--a-line)"><div class="gday"><b>Salud</b><span class="d t">S/ 20 /día</span></div><p class="sub2 t" style="margin-top:2px">Quedan S/ 240 de 400</p></div>
+        </div>
+        <p class="sub2" style="margin-top:8px">Quedan 12 días · en total S/ 620.</p>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">G2 · Con margen diario</span>
+        <h2>Qué evitar y cuánto sí puedes gastar</h2>
+        <p>En vez de ordenar por porcentaje, separa dos grupos: donde ya no queda margen y donde sí, con el gasto diario posible.</p>
+        <dl>
+          <dt>Cambia</dt><dd>Aparece “S/ 13 /día” por categoría. Se entiende sin leer porcentajes ni barras.</dd>
+          <dt>Ojo</dt><dd>Es la más práctica y la más rica en números: piden definir el tope de cada categoría para funcionar bien.</dd>
+          <dt>Ideal si</dt><dd>La persona quiere una guía concreta para el resto del mes.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- G3 -->
+    <div class="col">
+      <div class="ph"><div class="scr">
+        <div class="row sp"><span class="mes">Noviembre 2026 <u>▾</u></span><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+
+        <p class="cap" style="margin-top:16px">Balance del mes</p>
+        <p class="big t"><small>S/</small>3,260</p>
+        <p class="mut t" style="margin-top:3px;font-size:12px">Ingresos 4,200 · Gastos 940</p>
+
+        <div style="margin-top:12px">
+          <div class="row sp" style="margin-bottom:6px"><span style="font-size:12.5px"><b class="t">32 %</b> del presupuesto gastado</span><span class="ritmo k">✓ Al ritmo</span></div>
+          <div class="track"><i style="width:32%"></i><s style="left:30%"></s></div>
+          <p class="sub2" style="margin-top:6px">Día 9 de 30: va el 30 % del mes.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px;padding:12px 13px;display:flex;gap:10px;align-items:center">
+          <span style="width:30px;height:30px;border-radius:99px;background:#1F6FB2;color:#fff;display:grid;place-items:center;font-weight:800;flex:none">✓</span>
+          <div><b style="font-size:13.5px">Todo en orden este mes</b><p class="sub2" style="margin-top:2px">Ninguna categoría pasa del 80 %.</p></div>
+        </div>
+
+        <div class="row sp" style="margin-top:18px"><span class="h3">Categorías</span><span class="sub2">Mayor consumo primero</span></div>
+        <div style="margin-top:2px">
+          <div class="r2"><span class="n">Vivienda</span><div class="track"><i style="width:60%"></i><s style="left:30%"></s></div><span class="pc t">60 %</span></div>
+          <div class="r2"><span class="n">Comida</span><div class="track"><i style="width:28%"></i><s style="left:30%"></s></div><span class="pc t">28 %</span></div>
+          <div class="r2"><span class="n">Transporte</span><div class="track"><i style="width:18%"></i><s style="left:30%"></s></div><span class="pc t">18 %</span></div>
+          <div class="r2"><span class="n">Ocio</span><div class="track"><i style="width:12%"></i><s style="left:30%"></s></div><span class="pc t">12 %</span></div>
+          <div class="r2"><span class="n">Salud</span><div class="track"><i style="width:10%"></i><s style="left:30%"></s></div><span class="pc t">10 %</span></div>
+        </div>
+        <p class="sub2" style="margin-top:10px">Vas bien: sigue así y llegarás a fin de mes con S/ 2,010 de presupuesto sin usar.</p>
+
+        <div class="nav"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">G3 · Mes tranquilo</span>
+        <h2>Cómo se ve cuando no hay alertas</h2>
+        <p>La misma pantalla G a comienzos de mes (día 9). La sección “Evita” se reemplaza por un mensaje positivo y la lista pasa a ser el contenido.</p>
+        <dl>
+          <dt>Cambia</dt><dd>Aparece “Todo en orden” en lugar de las alertas. La marca del mes (30 %) está más a la izquierda y se ve que ninguna barra la alcanza de más.</dd>
+          <dt>Por qué importa</dt><dd>Evita que la pantalla se vea “vacía” o inquietante cuando todo va bien.</dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== I ==================== -->
+  <h3 class="sec">Opción I · Medidor</h3>
+  <p class="sec-lead">Un gráfico grande resume el mes. Las tres variantes buscan que se entienda sin explicación.</p>
+  <div class="grid">
+
+    <!-- I1 -->
+    <div class="col">
+      <div class="ph"><div class="scr w">
+        <div class="row sp"><span class="mes">Noviembre <u>▾</u></span><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+
+        <p class="cap" style="margin-top:16px">Balance</p>
+        <p class="big t"><small>S/</small>1,750</p>
+        <p class="mut t" style="margin-top:3px;font-size:12px">Ingresos 4,200 · Gastos 2,450</p>
+
+        <div class="row" style="margin-top:16px;gap:14px">
+          <div class="ringBox">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(11,31,58,.1)" stroke-width="12"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#C8742B" stroke-width="12" stroke-linecap="round" stroke-dasharray="251.3 314.2"/>
+              <line x1="13.9" y1="26.5" x2="25.2" y2="34.7" stroke="#0B1F3A" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <div class="ringIn"><p class="big t">80 %</p><p class="sub2" style="margin-top:2px">gastado</p></div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <span class="ritmo o">▲ Muy rápido</span>
+            <p class="sub2" style="margin-top:7px">La marca negra del anillo es hoy: ya pasó el <b style="color:var(--a-ink)">60 %</b> del mes.</p>
+            <p class="sub2 t" style="margin-top:6px">Te quedan <b style="color:var(--a-ink)">S/ 620</b> para 12 días.</p>
+          </div>
+        </div>
+
+        <p class="cap" style="margin-top:18px">Cuidado con</p>
+        <div style="margin-top:7px">
+          <span class="chipR o">▲ Ocio · Excedido</span><span class="chipR w">! Vivienda · 100 %</span><span class="chipR w">! Comida · 80 %</span>
+        </div>
+        <p class="lnk" style="margin-top:8px">Ver las 5 categorías ›</p>
+
+        <div class="nav" style="background:#fff"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">I1 · Anillo con marca</span>
+        <h2>Un solo anillo y una marca</h2>
+        <p>Se reemplazan los dos anillos por uno, con una marca negra que indica dónde va el mes. Es más fácil de explicar.</p>
+        <dl>
+          <dt>Cambia</dt><dd>Un anillo menos y una etiqueta “Muy rápido” que dice lo importante. Las categorías pasan a ser avisos y un enlace.</dd>
+          <dt>Ideal si</dt><dd>Quieres lo más visual y poca lista en la pantalla principal.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- I2 -->
+    <div class="col">
+      <div class="ph"><div class="scr w">
+        <div class="row sp"><span class="mes">Noviembre <u>▾</u></span><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+
+        <p class="cap" style="margin-top:16px">Balance</p>
+        <p class="big t"><small>S/</small>1,750</p>
+        <p class="mut t" style="margin-top:3px;font-size:12px">Ingresos 4,200 · Gastos 2,450</p>
+
+        <div class="gauge">
+          <svg viewBox="0 0 200 112">
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(11,31,58,.1)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#C8742B" stroke-width="14" stroke-linecap="round" stroke-dasharray="201 251.3"/>
+            <line x1="121.6" y1="33.4" x2="127.8" y2="14.4" stroke="#0B1F3A" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="20" y="111" font-size="9" fill="#4b556a" text-anchor="middle" font-family="Inter, sans-serif">0</text>
+            <text x="180" y="111" font-size="9" fill="#4b556a" text-anchor="middle" font-family="Inter, sans-serif">100 %</text>
+          </svg>
+          <div class="num"><p class="big t">80 %</p></div>
+        </div>
+        <div style="text-align:center;margin-top:8px">
+          <span class="ritmo o">▲ Vas muy rápido</span>
+          <p class="sub2" style="margin-top:6px">Presupuesto gastado frente al mes: marca en el <b style="color:var(--a-ink)">60 %</b>.</p>
+        </div>
+
+        <div class="card" style="margin-top:14px;padding:4px 12px">
+          <div class="r2" style="grid-template-columns:70px 1fr 40px"><span class="n">Ocio</span><div class="track"><i class="o" style="width:100%"></i><s></s></div><span class="pc o t">112 %</span></div>
+          <div class="r2" style="grid-template-columns:70px 1fr 40px"><span class="n">Vivienda</span><div class="track"><i class="w" style="width:100%"></i><s></s></div><span class="pc w t">100 %</span></div>
+          <div class="r2" style="grid-template-columns:70px 1fr 40px"><span class="n">Comida</span><div class="track"><i class="w" style="width:80%"></i><s></s></div><span class="pc w t">80 %</span></div>
+        </div>
+        <p class="lnk" style="margin-top:8px">Ver las 5 categorías ›</p>
+
+        <div class="nav" style="background:#fff"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">I2 · Velocímetro</span>
+        <h2>Un semicírculo que se lee como un velocímetro</h2>
+        <p>Una imagen que se conoce de otros contextos: cuanto más a la derecha, más cerca del tope. La marca negra es el día del mes.</p>
+        <dl>
+          <dt>Cambia</dt><dd>El medio círculo ocupa menos alto que un anillo. Debajo van las 3 categorías con mayor consumo, con porcentaje.</dd>
+          <dt>Ojo</dt><dd>Hay que decidir qué hacer cuando pasa del 100 %: la aguja se queda al tope y el texto muestra el valor real.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- I3 -->
+    <div class="col">
+      <div class="ph"><div class="scr w">
+        <div class="row sp"><span class="mes">Noviembre <u>▾</u></span><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+
+        <p class="cap" style="margin-top:16px">Balance</p>
+        <p class="big t"><small>S/</small>1,750</p>
+        <p class="mut t" style="margin-top:3px;font-size:12px">Ingresos 4,200 · Gastos 2,450</p>
+
+        <div class="card" style="margin-top:16px;padding:13px 14px">
+          <div class="lane"><span style="font-size:12.5px;font-weight:600">Presupuesto gastado</span><span class="pc w t">80 %</span><div class="track b"><i class="w" style="width:80%"></i></div></div>
+          <div class="lane"><span style="font-size:12.5px;font-weight:600">Mes transcurrido</span><span class="pc t" style="color:#17345e">60 %</span><div class="track b"><i style="width:60%"></i></div></div>
+          <p style="margin-top:12px;font-size:12.5px"><span class="ritmo o" style="padding:2px 8px">▲ +20 puntos</span> <span class="mut">Gastas más rápido que el mes.</span></p>
+        </div>
+        <p class="sub2 t" style="margin-top:8px">Te quedan <b style="color:var(--a-ink)">S/ 620</b> para 12 días: unos <b style="color:var(--a-ink)">S/ 52 al día</b>.</p>
+
+        <div class="row sp" style="margin-top:16px"><span class="h3">Por categoría</span><span class="sub2">Mayor consumo primero</span></div>
+        <div style="margin-top:2px">
+          <div class="r2"><span class="n">Ocio</span><div class="track"><i class="o" style="width:100%"></i><s></s></div><span class="pc o t">112 %</span></div>
+          <div class="r2"><span class="n">Vivienda</span><div class="track"><i class="w" style="width:100%"></i><s></s></div><span class="pc w t">100 %</span></div>
+          <div class="r2"><span class="n">Comida</span><div class="track"><i class="w" style="width:80%"></i><s></s></div><span class="pc w t">80 %</span></div>
+          <div class="r2"><span class="n">Transporte</span><div class="track"><i style="width:63%"></i><s></s></div><span class="pc t">63 %</span></div>
+          <div class="r2"><span class="n">Salud</span><div class="track"><i style="width:40%"></i><s></s></div><span class="pc t">40 %</span></div>
+        </div>
+
+        <div class="nav" style="background:#fff"><div><i></i>Movim.</div><div><b><i></i>Resumen</b></div><div><div class="fab">+</div></div><div><i></i>Ajustes</div></div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">I3 · Dos barras</span>
+        <h2>Presupuesto contra mes, sin adivinar</h2>
+        <p>Dos barras rotuladas, una sobre otra: la de arriba (gastado) más larga que la de abajo (mes) dice que vas rápido. No requiere explicación.</p>
+        <dl>
+          <dt>Cambia</dt><dd>Se reemplaza el gráfico circular por dos barras con nombre. Se agrega “S/ 52 al día” como guía total.</dd>
+          <dt>Ideal si</dt><dd>Te importa más que se entienda a la primera que un gráfico vistoso. Es la más simple de programar.</dd>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="panel reco">
+    <h2>Recomendación</h2>
+    <p><b>G2</b> para quien quiere una guía concreta (qué evitar y cuánto puede gastar por día), y <b>I3</b> si lo importante es entender el mes de un vistazo sin explicación. Si quieres mezclar: balance y las dos barras de la I3 arriba, y debajo los grupos “Sin margen” y “Con margen” de la G2.</p>
+    <p>La G3 muestra cómo se ve la G cuando todo va bien, y conviene incluirla en cualquier opción que elijas.</p>
+  </section>
+</div>
